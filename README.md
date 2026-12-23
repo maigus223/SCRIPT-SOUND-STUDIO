@@ -13,8 +13,8 @@ Made for people who create or teach a writing system, encoded in Unicode or not.
 
 ## How it works
 
-1. **Home page**: import the two files, say what each column is for (script, Latin, meaning, theme), choose left to right or right to left, and check the preview.
-2. **Recording page**: record each sound. A light tells you when the room is quiet enough. You hear your voice right away, silences cut and volume evened out. Signs that are not pronounced on their own can be set aside.
+1. **Home page**: import the two files, say what each column is for (script, Latin, meaning, theme), and which way your script is read: left to right, right to left, or top to bottom. If your table already shows it the right way round, nothing is flipped: you see your table and the tool side by side.
+2. **Recording page**: record each sound. A light tells you when the room is quiet enough; it adjusts to your voice and your microphone from the first sound. You hear your voice right away, silences cut and volume evened out. Signs that are not pronounced on their own can be set aside.
 3. **Get your work**:
    - **Sound page**: a single HTML file. Touch a letter or a word, hear the voice. It works offline and can be put on any website.
    - **Sounds and backup (.zip)**: every sound as MP3, the list `sounds.csv` that links each sound to its letter or word, and the backup needed to continue later or on another device.
@@ -60,8 +60,8 @@ Pour les personnes qui créent ou enseignent une écriture, encodée dans Unicod
 
 ## Comment ça marche
 
-1. **Page d'accueil** : importez les deux fichiers, dites à quoi sert chaque colonne (écriture, latin, sens, thème), choisissez de gauche à droite ou de droite à gauche, et vérifiez l'aperçu.
-2. **Page d'enregistrement** : enregistrez chaque son. Un voyant vous dit quand l'endroit est assez calme. Vous réentendez aussitôt votre voix, silences coupés et volume égalisé. Les signes qui ne se prononcent pas seuls peuvent être mis de côté.
+1. **Page d'accueil** : importez les deux fichiers, dites à quoi sert chaque colonne (écriture, latin, sens, thème), et dans quel sens votre écriture se lit : de gauche à droite, de droite à gauche ou de haut en bas. Si votre tableau l'affiche déjà dans le bon sens, rien n'est retourné : vous voyez votre tableau et l'outil côte à côte.
+2. **Page d'enregistrement** : enregistrez chaque son. Un voyant vous dit quand l'endroit est assez calme ; il se règle sur votre voix et votre micro dès le premier son. Vous réentendez aussitôt votre voix, silences coupés et volume égalisé. Les signes qui ne se prononcent pas seuls peuvent être mis de côté.
 3. **Récupérez votre travail** :
    - **Page sonore** : un seul fichier HTML. On touche une lettre ou un mot, on entend la voix. Elle marche hors ligne et se met sur n'importe quel site.
    - **Sons et sauvegarde (.zip)** : tous les sons en MP3, la liste `sounds.csv` qui relie chaque son à sa lettre ou à son mot, et la sauvegarde pour continuer plus tard ou sur un autre appareil.

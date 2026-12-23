@@ -2,7 +2,7 @@
   "name": "Script Sound Studio",
   "short_name": "Script Sound",
   "description": "Import your font and word list, record your voice, and link every sound to its letter or word. Created by Mahamadou Issiaka MAIGA (MAIGUS).",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "lang": "en",
   "id": "./",
   "start_url": "./index.html",

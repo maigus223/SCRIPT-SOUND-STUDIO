@@ -1,7 +1,7 @@
 // Created by Mahamadou Issiaka MAIGA (MAIGUS)
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Change VERSION at each release (same number in version.txt, manifest.json and index.html).
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PREFIX = 'script-sound-studio-', CACHE_NAME = PREFIX + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './version.txt', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))); self.skipWaiting(); });

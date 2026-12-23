@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
-     Script Sound Studio 1.0.0 - Copyright (C) 2026 Mahamadou Issiaka MAIGA (MAIGUS) -->
+     Script Sound Studio 1.1.0 - Copyright (C) 2026 Mahamadou Issiaka MAIGA (MAIGUS) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -46,11 +46,12 @@ main{max-width:860px;margin:0 auto;padding:4px 18px 30px}
 .choix label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:32px}
 input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(--violet);flex:none}
 .ecr{font-family:"SSS Police",system-ui,sans-serif}
+fieldset{border:0;margin:14px 0 0;padding:0}legend{padding:0;font-weight:600}fieldset .choix{margin:6px 0 0}
+.compare{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:12px;table-layout:fixed}.compare th{font-size:14px;color:var(--doux);font-weight:600;text-align:center}.compare td{background:var(--fond);text-align:center;padding:8px;overflow:hidden}.compare td:first-child{border-radius:12px 0 0 12px;border-right:2px solid var(--carte)}.compare td:last-child{border-radius:0 12px 12px 0}.compare .ecr{font-size:34px;line-height:1.5;display:block;white-space:nowrap}.compare small{color:var(--doux);display:block;overflow-wrap:anywhere}
+.ecr.vlr,.ecr.vrl{writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;white-space:nowrap;vertical-align:middle}.ecr.vrl{writing-mode:vertical-rl}.ecr.deb{text-orientation:upright}
+.carte .grand.vlr,.carte .grand.vrl{align-self:center;line-height:1.3;padding:14px 0}
+.ecr.nat{unicode-bidi:plaintext}
 .ecr.rtl{direction:rtl;unicode-bidi:bidi-override}
-.apercu{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px}
-.apercu div{background:var(--fond);border-radius:12px;padding:10px;text-align:center;overflow:hidden}
-.apercu .ecr{font-size:36px;line-height:1.5;display:block;white-space:nowrap}
-.apercu small{color:var(--doux);display:block;overflow-wrap:anywhere}
 .bout{border:0;border-radius:12px;background:var(--encre);color:#fff;padding:13px 20px;font-weight:600;cursor:pointer}
 .bout.v{background:var(--violet)}.bout.c{background:var(--carte);color:var(--encre);border:1px solid var(--trait)}
 .bout:disabled{opacity:.4;cursor:default}
@@ -85,7 +86,7 @@ footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:
 <body>
 <header>
   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#191B3A"/><path d="M14 46V26a9 9 0 0 1 18 0v20M14 37h18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M41 28v11M48 21v25M55 29v9" stroke="#FF5C6C" stroke-width="5" stroke-linecap="round"/></svg>
-  <h1>Script Sound Studio<small>Version 1.0.0</small></h1>
+  <h1>Script Sound Studio<small>Version 1.1.0</small></h1>
   <div class="lang" role="group" aria-label="Language"><button id="lfr">FR</button><button id="len">EN</button></div>
 </header>
 <main id="accueil">
@@ -108,7 +109,6 @@ footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:
     <h2 data-t="t3"></h2><p data-t="p3"></p>
     <div class="grille">
       <label class="champ" id="lFeu"><span data-t="feuille"></span><select id="cFeu"></select></label>
-      <label class="champ"><span data-t="cEcr"></span><select id="cEcr"></select></label>
       <label class="champ"><span data-t="cLat"></span><select id="cLat"></select></label>
       <label class="champ"><span data-t="cSen"></span><select id="cSen"></select></label>
       <label class="champ"><span data-t="cThe"></span><select id="cThe"></select></label>
@@ -118,8 +118,11 @@ footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:
   </section>
   <section class="bloc" id="blocApe" hidden>
     <h2 data-t="t4"></h2><p data-t="p4"></p>
-    <div class="choix"><label><input type="radio" name="sens" value="ltr"><span data-t="ltr"></span></label><label><input type="radio" name="sens" value="rtl"><span data-t="rtl"></span></label><label><input type="checkbox" id="oInv"><span data-t="inverse"></span></label></div>
-    <div class="apercu" id="ape"></div>
+    <label class="champ" style="max-width:380px"><span data-t="cEcr"></span><select id="cEcr"></select></label>
+    <fieldset><legend data-t="qSens"></legend><div class="choix"><label><input type="radio" name="sens" value="ltr"><span data-t="ltr"></span></label><label><input type="radio" name="sens" value="rtl"><span data-t="rtl"></span></label><label><input type="radio" name="sens" value="vlr"><span data-t="vlr"></span></label><label><input type="radio" name="sens" value="vrl"><span data-t="vrl"></span></label></div></fieldset>
+    <fieldset id="fDeb"><legend data-t="qDeb"></legend><div class="choix"><label><input type="radio" name="deb" value="1" checked><span data-t="deb1"></span></label><label><input type="radio" name="deb" value="0"><span data-t="deb0"></span></label></div></fieldset>
+    <fieldset id="fDeja"><legend data-t="qDeja"></legend><div class="choix"><label><input type="radio" name="deja" value="1" checked><span data-t="deja1"></span></label><label><input type="radio" name="deja" value="0"><span data-t="deja0"></span></label></div></fieldset>
+    <table class="compare"><thead><tr><th data-t="dansEx"></th><th data-t="dansOu"></th></tr></thead><tbody id="ape"></tbody></table>
     <div class="note" id="manque" hidden></div>
     <p class="compte" id="cptLex" style="margin-top:14px"></p>
     <button class="bout v" id="bGo" data-t="commencer"></button>
@@ -171,10 +174,10 @@ fr: {
  intro: 'Donnez une voix à votre écriture. Importez votre police et votre lexique, enregistrez votre voix, et repartez avec chaque son relié à sa lettre ou à son mot.',
  importer: 'Importer', t1: '1. Votre police', p1: 'Le fichier qui dessine vos lettres.',
  t2: '2. Votre lexique', p2: 'Un tableau Excel ou CSV avec vos lettres, vos syllabes ou vos mots, une ligne chacun.',
- modele: 'Télécharger un modèle Excel vide', t3: '3. Vos colonnes', p3: 'Dites à quoi sert chaque colonne de votre tableau.',
- feuille: 'Feuille', cEcr: 'Votre écriture', cLat: 'Prononciation en lettres latines', cSen: 'Sens ou traduction', cThe: 'Thème (Lettres, Famille...)', nom: 'Nom de votre écriture',
+ modele: 'Télécharger un modèle Excel vide', t3: '3. Vos colonnes', p3: 'Dites à quoi servent les autres colonnes de votre tableau.',
+ feuille: 'Feuille', cEcr: 'Colonne de votre écriture', cLat: 'Prononciation en lettres latines', cSen: 'Sens ou traduction', cThe: 'Thème (Lettres, Famille...)', nom: 'Nom de votre écriture',
  aucune: '(aucune)', titres: 'La première ligne contient les titres', lettres: n => 'Ajouter aussi les ' + n + ' signes trouvés dans vos mots',
- t4: '4. Vérifiez l\'affichage', p4: 'Vos mots doivent apparaître ici comme vous les écrivez.', ltr: 'De gauche à droite', rtl: 'De droite à gauche', inverse: 'Mon tableau est écrit à l\'envers, remettre les lettres dans l\'ordre',
+ t4: '4. Le sens de votre écriture', p4: 'Montrez la colonne de votre écriture et dites dans quel sens elle se lit.', ltr: 'De gauche à droite', rtl: 'De droite à gauche', vlr: 'De haut en bas, colonnes vers la droite', vrl: 'De haut en bas, colonnes vers la gauche', qDeb: 'Dans une colonne, les lettres sont :', deb1: 'Droites, l\'une sous l\'autre', deb0: 'Tournées d\'un quart de tour, comme en mongol', qSens: 'Votre écriture se lit :', qDeja: 'Dans votre tableau, ce sens est :', deja1: 'Déjà appliqué, ne rien changer', deja0: 'Pas encore appliqué, l\'appliquer', dansEx: 'Dans votre tableau', dansOu: 'Dans cet outil',
  manque: (n, l) => 'Votre police n\'a pas de dessin pour ' + n + ' signe(s) de votre lexique : ' + l + '. Vous pouvez continuer.',
  cpt: (n, t) => n + ' sons à enregistrer, en ' + t + ' thème(s).', commencer: 'Commencer l\'enregistrement',
  t5: 'Reprendre un travail sauvegardé', p5: 'Le fichier .zip téléchargé depuis cet outil, sur cet appareil ou un autre.',
@@ -184,7 +187,7 @@ fr: {
  accueil: '← Accueil', prec: '← Précédent', suiv: 'Suivant →', afaire: 'Prochain à faire', fait: '✓ enregistré', ecouter: '▶ Écouter', effacer: 'Effacer ce son',
  muet: 'Ne se prononce pas seul', demuet: 'Remettre à enregistrer', estMuet: 'non prononcé',
  enregistrer: '● Enregistrer', arreter: '■ Arrêter', reecouter: 'Réécouter chaque son', passer: 'Passer au suivant',
- vOff: 'Appuyez ici pour allumer le voyant de bruit', vVert: 'Calme : vous pouvez enregistrer', vRouge: 'Trop de bruit : attendez un peu', vEnr: 'Enregistrement en cours...', vEc: 'Réécoute...',
+ vOff: 'Appuyez ici pour allumer le voyant de bruit', vVert: 'Calme : vous pouvez enregistrer', vRouge: 'Trop de bruit : attendez un peu', vPret: 'Dites un premier son, je me règle sur votre voix', vEnr: 'Enregistrement en cours...', vEc: 'Réécoute...',
  parlez: 'Parlez maintenant...', bon: x => '✓ ' + x + ' : son propre', bruit: x => x + ' : le bruit gêne votre voix. Refaites-le, ou appuyez sur Suivant pour le garder.', fort: x => x + ' : la voix est trop forte pour le micro. Éloignez-vous un peu et refaites-le, ou appuyez sur Suivant pour le garder.',
  faible: 'Votre voix est presque inaudible. Rapprochez le micro et recommencez. Ce son n\'est pas gardé.', court: 'Enregistrement trop court, recommencez.', efface: x => 'Son effacé : ' + x, fini: 'Tout est enregistré. Téléchargez votre page sonore et votre .zip.',
  micro: 'Micro inaccessible. Autorisez le micro pour cette page dans votre navigateur, puis réessayez.', vieux: 'Ce navigateur ne permet pas d\'enregistrer. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.',
@@ -201,10 +204,10 @@ en: {
  intro: 'Give your writing system a voice. Import your font and your word list, record yourself, and leave with every sound linked to its letter or word.',
  importer: 'Import', t1: '1. Your font', p1: 'The file that draws your letters.',
  t2: '2. Your word list', p2: 'An Excel or CSV table with your letters, syllables or words, one per row.',
- modele: 'Download an empty Excel template', t3: '3. Your columns', p3: 'Say what each column of your table is for.',
- feuille: 'Sheet', cEcr: 'Your script', cLat: 'Pronunciation in Latin letters', cSen: 'Meaning or translation', cThe: 'Theme (Letters, Family...)', nom: 'Name of your script',
+ modele: 'Download an empty Excel template', t3: '3. Your columns', p3: 'Say what the other columns of your table are for.',
+ feuille: 'Sheet', cEcr: 'Column of your script', cLat: 'Pronunciation in Latin letters', cSen: 'Meaning or translation', cThe: 'Theme (Letters, Family...)', nom: 'Name of your script',
  aucune: '(none)', titres: 'The first row contains the headings', lettres: n => 'Also add the ' + n + ' signs found in your words',
- t4: '4. Check the display', p4: 'Your words should appear here the way you write them.', ltr: 'Left to right', rtl: 'Right to left', inverse: 'My table is typed backwards, put the letters back in order',
+ t4: '4. The direction of your script', p4: 'Point to the column of your script and say which way it is read.', ltr: 'Left to right', rtl: 'Right to left', vlr: 'Top to bottom, columns going right', vrl: 'Top to bottom, columns going left', qDeb: 'In a column, the letters are:', deb1: 'Upright, one below the other', deb0: 'Turned a quarter turn, as in Mongolian', qSens: 'Your script is read:', qDeja: 'In your table, this direction is:', deja1: 'Already applied, change nothing', deja0: 'Not applied yet, apply it', dansEx: 'In your table', dansOu: 'In this tool',
  manque: (n, l) => 'Your font has no drawing for ' + n + ' sign(s) in your list: ' + l + '. You can continue.',
  cpt: (n, t) => n + ' sounds to record, in ' + t + ' theme(s).', commencer: 'Start recording',
  t5: 'Resume saved work', p5: 'The .zip file downloaded from this tool, on this device or another one.',
@@ -214,7 +217,7 @@ en: {
  accueil: '← Home', prec: '← Previous', suiv: 'Next →', afaire: 'Next to record', fait: '✓ recorded', ecouter: '▶ Listen', effacer: 'Erase this sound',
  muet: 'Not pronounced on its own', demuet: 'Put back in the list', estMuet: 'not pronounced',
  enregistrer: '● Record', arreter: '■ Stop', reecouter: 'Play back each sound', passer: 'Go to the next one',
- vOff: 'Press here to turn on the noise light', vVert: 'Quiet: you can record', vRouge: 'Too much noise: wait a moment', vEnr: 'Recording...', vEc: 'Playing back...',
+ vOff: 'Press here to turn on the noise light', vVert: 'Quiet: you can record', vRouge: 'Too much noise: wait a moment', vPret: 'Record a first sound, I adjust to your voice', vEnr: 'Recording...', vEc: 'Playing back...',
  parlez: 'Speak now...', bon: x => '✓ ' + x + ': clean sound', bruit: x => x + ': noise is covering your voice. Record it again, or press Next to keep it.', fort: x => x + ': your voice is too loud for the microphone. Move back a little and record it again, or press Next to keep it.',
  faible: 'Your voice is barely audible. Bring the microphone closer and try again. This sound was not kept.', court: 'Recording too short, try again.', efface: x => 'Sound erased: ' + x, fini: 'Everything is recorded. Download your sound page and your .zip.',
  micro: 'The microphone is not available. Allow it for this page in your browser, then try again.', vieux: 'This browser cannot record. Use a recent version of Chrome, Edge, Firefox or Safari.',
@@ -344,6 +347,7 @@ const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { gran
 const signes = s => seg ? [...seg.segment(s)].map(x => x.segment) : [...s];
 const retourner = s => signes(s).reverse().map(c => ({ '(': ')', ')': '(', '[': ']', ']': '[', '«': '»', '»': '«', '<': '>', '>': '<' })[c] || c).join('');
 function erreur(t) { $('err').textContent = t || ''; $('err').hidden = !t; if (t) $('err').scrollIntoView({ block: 'center' }); }
+const natif = s => { const n = (s.match(/[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Nko}\p{Script=Adlam}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Samaritan}\p{Script=Mandaic}\p{Script=Mende_Kikakui}\p{Script=Hanifi_Rohingya}]/gu) || []).length; return n > 0 && n >= horsLatin(s) / 2; }; // la moitié des signes au moins : le navigateur connaît déjà leur sens
 const horsLatin = s => [...s].filter(c => /[\p{L}\p{M}\p{Co}\p{So}]/u.test(c) && !/[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(c) || /\p{Co}/u.test(c)).length;
 
 async function choisirPolice(f) {
@@ -369,26 +373,29 @@ function deviner() {
   if (c.ecr < 0) c.ecr = libre.shift() ?? 0;
   if (c.lat < 0 && libre.length) c.lat = libre.shift();
   table.titres = titres > 0; const e = ech.map(l => l[c.ecr] || '').join('');
-  if (/[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Nko}\p{Script=Adlam}\p{Script=Syriac}\p{Script=Thaana}]/u.test(e)) sens('rtl'); else if (!sens()) sens('ltr');
+  if (natif(e)) sens('rtl'); else if (/[\p{Script=Mongolian}\p{Script=Phags_Pa}]/u.test(e)) { sens('vlr'); radio('deb', '0'); } else if (!sens()) sens('ltr');
   table.let = null;
 }
-function sens(v) { const r = document.getElementsByName('sens'); if (v) for (const x of r) x.checked = x.value === v; return [...r].find(x => x.checked)?.value; }
+function radio(nom, v) { const r = [...document.getElementsByName(nom)]; if (v) for (const x of r) x.checked = x.value === v; return r.find(x => x.checked)?.value; }
+const sens = v => radio('sens', v), vertical = s => s.startsWith('v'), SENS = ['ltr', 'rtl', 'nat', 'vlr', 'vrl', 'vlr deb', 'vrl deb'];
+const sensApplique = () => radio('deja') === '1';
 function fabriquer() { // du tableau vers la liste des sons
-  const L = table.feuilles[table.i].lignes.slice(table.titres ? 1 : 0), c = table.c, inv = $('oInv').checked, vus = new Map(), S = new Map();
+  const L = table.feuilles[table.i].lignes.slice(table.titres ? 1 : 0), c = table.c, vus = new Map(), S = new Map();
+  const nat = natif(L.map(l => l[c.ecr] || '').join('')), inv = sens() === 'rtl' && sensApplique() && !nat; // déjà bon dans le tableau : les lettres sont remises dans l'ordre de lecture, l'image reste la même
   const nfc = s => (s || '').normalize('NFC').replace(/\s+/g, ' ').trim(); let theme = '';
   for (const l of L) {
     let e = nfc(l[c.ecr]); const lat = c.lat < 0 ? '' : nfc(l[c.lat]), sn = c.sen < 0 ? '' : nfc(l[c.sen]);
     if (c.the >= 0 && l[c.the]) theme = nfc(l[c.the]);
-    if (!e && !lat) continue; if (inv) e = retourner(e);
+    if (!e && !lat) continue; const brut = e; if (inv) e = retourner(e);
     for (const g of signes(e)) if (/[\p{L}\p{M}\p{Co}\p{So}]/u.test(g) && horsLatin(g)) S.set(g, 1);
     const k = e + '|' + lat, d = vus.get(k);
-    if (d) { if (sn && !d.sens.split(' ; ').includes(sn)) d.sens += (d.sens ? ' ; ' : '') + sn; } else vus.set(k, { k, e, lat, sens: sn, th: theme || T.sansT });
+    if (d) { if (sn && !d.sens.split(' ; ').includes(sn)) d.sens += (d.sens ? ' ; ' : '') + sn; } else vus.set(k, { k, e, brut, lat, sens: sn, th: theme || T.sansT });
   }
   const mots = [...vus.values()], deja = new Set(mots.map(m => m.e)), sig = [...S.keys()].filter(g => !deja.has(g)).sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
   if (table.let === null) table.let = sig.length > 0 && sig.length < 400 && !mots.some(m => signes(m.e).length === 1 && /lett|sign|alphab|voy|vow|conson/i.test(m.th));
   const ordre = [...new Set(mots.map(m => m.th))];
   mots.sort((a, b) => ordre.indexOf(a.th) - ordre.indexOf(b.th));
-  return { sig, items: [...(table.let ? sig.map(g => ({ k: g + '|', e: g, lat: '', sens: '', th: T.lettresT })) : []), ...mots] };
+  return { sig, sens: vertical(sens()) ? sens() + (radio('deb') === '1' ? ' deb' : '') : nat ? 'nat' : sens(), items: [...(table.let ? sig.map(g => ({ k: g + '|', e: g, lat: '', sens: '', th: T.lettresT })) : []), ...mots] };
 }
 function majAccueil() {
   $('dPol').classList.toggle('ok', !!police); if (police) $('iPol').textContent = T.polOk(police.nom, police.signes?.size);
@@ -399,18 +406,21 @@ function majAccueil() {
   for (const [id, k] of [['cEcr', 'ecr'], ['cLat', 'lat'], ['cSen', 'sen'], ['cThe', 'the']]) { $(id).innerHTML = (k === 'ecr' ? '' : `<option value="-1">${T.aucune}</option>`) + Array.from({ length: n }, (_, i) => `<option value="${i}">${esc(nomC(i))}</option>`).join(''); $(id).value = table.c[k]; }
   $('oTit').checked = table.titres;
   const r = table.r = fabriquer(); $('oLet').checked = table.let; $('oLet').parentNode.hidden = !r.sig.length; $('tLet').textContent = T.lettres(r.sig.length);
-  const mots = r.items.filter(i => signes(i.e).length > 1), v = (l => l.some(i => horsLatin(i.e)) ? l.filter(i => horsLatin(i.e)) : l)((mots.length ? mots : r.items).filter(i => i.e)), pas = Math.max(1, Math.floor(v.length / 6)), cl = 'ecr ' + sens();
-  $('ape').innerHTML = v.filter((_, i) => i % pas === 0).slice(0, 6).map(i => `<div><span class="${cl}">${esc(i.e)}</span><small>${esc(i.lat || i.sens)}</small></div>`).join('');
-  for (const s of $('ape').querySelectorAll('.ecr')) for (let t = 36; s.scrollWidth > s.clientWidth && t > 12;) s.style.fontSize = (t -= 4) + 'px';
+  const mots = r.items.filter(i => signes(i.e).length > 1), v = (l => l.some(i => horsLatin(i.e)) ? l.filter(i => horsLatin(i.e)) : l)((mots.length ? mots : r.items).filter(i => i.e)), pas = Math.max(1, Math.floor(v.length / 4)), cl = 'ecr ' + r.sens; $('fDeja').hidden = r.sens !== 'rtl'; $('fDeb').hidden = !vertical(r.sens);
+  $('ape').innerHTML = v.filter((_, i) => i % pas === 0).slice(0, 4).map(i => `<tr><td><span class="ecr nat">${esc(i.brut ?? i.e)}</span><small>${esc(i.lat || i.sens)}</small></td><td><span class="${cl}">${esc(i.e)}</span><small>${esc(i.lat || i.sens)}</small></td></tr>`).join('');
+  for (const s of $('ape').querySelectorAll('.ecr')) for (let t = 34; (/ v[lr]/.test(s.className) ? s.offsetHeight > 190 : s.scrollWidth > s.clientWidth) && t > 12;) s.style.fontSize = (t -= 4) + 'px';
   const abs = police?.signes ? [...new Set(r.items.flatMap(i => [...i.e]))].filter(c => c.trim() && horsLatin(c) && !police.signes.has(c.codePointAt(0))) : [];
   $('manque').hidden = !abs.length; $('manque').textContent = T.manque(abs.length, abs.slice(0, 12).map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase()).join(', '));
   $('cptLex').textContent = T.cpt(r.items.length, new Set(r.items.map(i => i.th)).size); $('bGo').disabled = !r.items.length;
 }
 async function commencer() {
   const avant = P?.items ? new Set(P.muets || []) : new Set();
-  P = { v: 1, nom: $('cNom').value.trim() || 'Script', sens: sens(), items: table.r.items, muets: [...avant], police: { nom: police.nom, buf: police.buf }, idx: 0 };
+  P = { v: 1, nom: $('cNom').value.trim() || 'Script', sens: table.r.sens, items: table.r.items.map(({ brut, ...i }) => i), muets: [...avant], police: { nom: police.nom, buf: police.buf }, idx: 0 };
   try { await ecrire('projet', 'p', P); } catch (e) { return erreur(T.eBase); }
-  navigator.storage?.persist?.().catch(() => {}); await charger(); ouvrirStudio();
+  navigator.storage?.persist?.().catch(() => {});
+  const la = new Set(await cles('sons')), ici = new Set(P.items.map(i => i.k)); // sons enregistrés avant un changement de sens : on les garde reliés au même mot
+  for (const i of P.items) { const v = retourner(i.e) + '|' + i.lat; if (!la.has(i.k) && la.has(v) && !ici.has(v)) { await ecrire('sons', i.k, await lire('sons', v)); await oter('sons', v); } }
+  await charger(); ouvrirStudio();
 }
 async function charger() {
   P = await lire('projet', 'p'); if (!P) { items = []; return; }
@@ -440,8 +450,9 @@ function themes() { const t = [...new Set(items.map(i => i.th))]; $('selT').inne
 function show() {
   const it = items[idx], ok = faits.has(it.k), mu = muets.has(it.k), g = $('grand');
   $('theme').textContent = it.th; $('num').textContent = (idx + 1) + ' / ' + items.length; $('fait').textContent = mu ? T.estMuet : ok ? T.fait : '';
-  g.className = 'grand ecr ' + P.sens; g.textContent = it.e; g.style.fontSize = ''; const L = signes(it.e).length;
-  for (let t = innerWidth < 521 ? 84 : 120; t > 26 && (g.scrollWidth > g.clientWidth || g.offsetHeight > t * 1.5 * (L > 14 ? 2 : 1)); t -= 6) g.style.fontSize = t + 'px';
+  g.className = 'grand ecr ' + P.sens; g.textContent = it.e; g.style.cssText = ''; const L = signes(it.e).length;
+  if (vertical(P.sens)) { for (let t = 110; t > 32 && g.offsetHeight > 330; t -= 6) g.style.fontSize = t + 'px'; if (g.offsetHeight > 330) { g.style.whiteSpace = 'normal'; g.style.height = '330px'; } }
+  else for (let t = innerWidth < 521 ? 84 : 120; t > 26 && (g.scrollWidth > g.clientWidth || g.offsetHeight > t * 1.5 * (L > 14 ? 2 : 1)); t -= 6) g.style.fontSize = t + 'px';
   $('lat').textContent = it.lat; $('sens').textContent = it.sens;
   $('play').disabled = $('del').disabled = !ok; $('rec').disabled = mu; $('muet').textContent = mu ? T.demuet : T.muet;
   $('prev').disabled = idx === 0; $('next').disabled = idx === items.length - 1;
@@ -455,13 +466,15 @@ function prochain() { for (let k = 1; k <= items.length; k++) { const j = (idx +
 function msg(t, c) { $('msg').textContent = t; $('msg').className = 'msg' + (c ? ' ' + c : ''); }
 
 // ---------- micro et voyant de bruit
-const ROUGE = -46, VERT = -50, ECART = 30;
+const ECART = 30; let voixs = []; // niveau des derniers sons : le voyant se règle sur la voix et le micro de chacun
+function noterVoix(v) { if (v > -90) voixs = [...voixs.slice(-4), v]; niveaux = []; }
 function voyant(c, k) { if (etat === c + k + langue) return; etat = c + k + langue; $('voy').className = 'voy ' + c; $('voyT').textContent = T[k]; }
 function bruit(d) {
   if (rec) { niveaux = []; return voyant('enr', 'vEnr'); }
   if (lecture) { niveaux = []; return voyant('enr', 'vEc'); }
   const t = performance.now(); niveaux.push([t, d]); while (t - niveaux[0][0] > 1000) niveaux.shift(); if (t - niveaux[0][0] < 500) return;
-  const v = niveaux.map(x => x[1]).sort((a, b) => a - b), m = v[Math.floor(v.length * 0.6)];
+  if (!voixs.length) return voyant('', 'vPret');
+  const v = niveaux.map(x => x[1]).sort((a, b) => a - b), m = v[Math.floor(v.length * 0.6)], ref = [...voixs].sort((a, b) => a - b)[voixs.length >> 1], ROUGE = ref - ECART, VERT = ROUGE - 4;
   if (m > ROUGE) voyant('rouge', 'vRouge'); else if (m < VERT || !etat.startsWith('rouge')) voyant('vert', 'vVert');
 }
 async function micro() {
@@ -469,7 +482,7 @@ async function micro() {
   if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('vieux');
   stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
   const premier = !ctx; ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') await ctx.resume();
-  ana = ctx.createAnalyser(); ana.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(ana);
+  ana = ctx.createAnalyser(); ana.fftSize = 1024; const grave = ctx.createBiquadFilter(); grave.type = 'highpass'; grave.frequency.value = 80; ctx.createMediaStreamSource(stream).connect(grave).connect(ana);
   if (premier) { const f = new Float32Array(1024); (function boucle() { ana.getFloatTimeDomainData(f); let q = 0, m = 0; for (const s of f) { q += s * s; m = Math.max(m, Math.abs(s)); } $('lvl').style.width = Math.min(100, m * 160) + '%'; bruit(10 * Math.log10(q / 1024 + 1e-14)); requestAnimationFrame(boucle); })(); }
 }
 const erreurMicro = e => msg(e.message === 'vieux' ? T.vieux : T.micro, 'mauvais');
@@ -485,7 +498,7 @@ async function basculer() {
     const b = new Blob(chunks, { type: rec.mimeType }); rec = null; $('rec').classList.remove('on'); $('rec').textContent = T.enregistrer; let c;
     try { const a = await ctx.decodeAudioData(await b.arrayBuffer()); c = nettoyer(a.getChannelData(0), a.sampleRate); } catch (e) { c = { r: 'court' }; }
     if (c.r === 'court' || c.r === 'faible') return msg(T[c.r], 'mauvais');
-    const mp3 = enMp3(c.x, c.fs);
+    noterVoix(c.voix); const mp3 = enMp3(c.x, c.fs);
     try { await ecrire('sons', it.k, mp3); } catch (e) { return msg(T.eBase, 'mauvais'); }
     faits.add(it.k); show(); msg(T[c.r](nomDe(it)), c.r === 'bon' ? 'bon' : 'mauvais');
     if ($('back').checked) await jouer(it.k);
@@ -508,7 +521,7 @@ function nettoyer(src, fs) {
   for (let i = 0; i < src.length; i++) { const s = src[i]; if (Math.abs(s) > 0.995) sat++; const y = ((1 + co) / 2 * (s + x2) - (1 + co) * x1 + 2 * co * y1 - (1 - al) * y2) / a0; x2 = x1; x1 = s; y2 = y1; y1 = y; x[i] = y; }
   const e0 = new Float32Array(n); for (let i = 0; i < n; i++) { let q = 0; for (let k = i * h; k < (i + 1) * h; k++) q += x[k] * x[k]; e0[i] = 10 * Math.log10(q / h + 1e-14); }
   const e = e0.map((v, i) => (e0[Math.max(0, i - 1)] + v + e0[Math.min(n - 1, i + 1)]) / 3), mil = [...e.slice(8, n - 8)].sort((a, b) => a - b), q = p => mil[Math.floor(p * (mil.length - 1))];
-  const voix = q(0.97), fond = q(0.2); if (voix < -42) return { r: 'faible' };
+  const voix = q(0.97), fond = q(0.2); if (voix < -65 || voix - fond < 12) return { r: 'faible' }; // rien ne ressort du bruit de fond
   const seuil = Math.max(fond + 10, voix - 28), seg = [];
   for (let i = 0, d = -1; i <= n; i++) { const on = i < n && e[i] > seuil; if (on && d < 0) d = i; if (!on && d >= 0) { seg.push([d, i]); d = -1; } }
   const m = []; for (const s of seg) { if (m.length && s[0] - m[m.length - 1][1] < 28) m[m.length - 1][1] = s[1]; else m.push([...s]); }
@@ -519,7 +532,7 @@ function nettoyer(src, fs) {
   const A = Math.max(0, d0 * h - Math.round(0.09 * fs)), B = Math.min(x.length, f0 * h + Math.round(0.16 * fs)), y = x.slice(A, B);
   const act = [...e.slice(d0, f0)], mx = Math.max(...act), forts = act.filter(v => v > mx - 15), g = 10 ** ((-19 - forts.reduce((a, b) => a + b, 0) / forts.length) / 20), fi = Math.round(0.012 * fs), fo = Math.round(0.05 * fs);
   for (let i = 0; i < y.length; i++) { let v = y[i] * g; const a = Math.abs(v); if (a > 0.6) v = Math.sign(v) * (0.6 + 0.3 * Math.tanh((a - 0.6) / 0.3)); y[i] = v * Math.min(1, i / fi, (y.length - 1 - i) / fo); }
-  return { r: sat > fs * 0.01 ? 'fort' : voix - fond < ECART ? 'bruit' : 'bon', x: y, fs, a: A / fs, b: B / fs };
+  return { r: sat > fs * 0.01 ? 'fort' : voix - fond < ECART ? 'bruit' : 'bon', x: y, fs, voix, a: A / fs, b: B / fs };
 }
 function enMp3(x, fs) {
   const F = [48000, 44100, 32000].includes(fs) ? fs : 44100; if (F !== fs) { const r = fs / F, y = new Float32Array(Math.floor(x.length / r)); for (let i = 0; i < y.length; i++) { const p = i * r, k = Math.floor(p); y[i] = x[k] + ((x[k + 1] ?? x[k]) - x[k]) * (p - k); } x = y; }
@@ -548,7 +561,7 @@ async function importerZip(f) {
     const buf = (await z.get(j.fichierPolice)()).slice().buffer; await poserPolice(buf); const sons = [];
     for (const it of j.items) { const c = j.fichiers[it.k]; if (z.has(c)) sons.push([it.k, new Blob([await z.get(c)()], { type: 'audio/mpeg' })]); }
     await vider('sons'); for (const [k, b] of sons) await ecrire('sons', k, b);
-    const s = v => String(v ?? ''); await ecrire('projet', 'p', { v: 1, nom: s(j.nom), sens: j.sens === 'rtl' ? 'rtl' : 'ltr', idx: +j.idx || 0, muets: (j.muets || []).map(s), items: j.items.map(i => ({ k: s(i.k), e: s(i.e), lat: s(i.lat), sens: s(i.sens), th: s(i.th) })), police: { nom: j.fichierPolice.replace(/^font\//, ''), buf } });
+    const s = v => String(v ?? ''); await ecrire('projet', 'p', { v: 1, nom: s(j.nom), sens: SENS.includes(j.sens) ? j.sens : 'ltr', idx: +j.idx || 0, muets: (j.muets || []).map(s), items: j.items.map(i => ({ k: s(i.k), e: s(i.e), lat: s(i.lat), sens: s(i.sens), th: s(i.th) })), police: { nom: j.fichierPolice.replace(/^font\//, ''), buf } });
   } catch (e) { return erreur(T.eZip); }
   await charger(); ouvrirStudio();
 }
@@ -561,7 +574,7 @@ async function exporterPage() {
 <html lang="${langue}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.nom)}</title>
 <style>@font-face{font-family:P;src:url(data:font/ttf;base64,${b64(new Uint8Array(P.police.buf))})}
 *{box-sizing:border-box}body{margin:0;background:#E9ECF5;color:#191B3A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1000px;margin:0 auto;padding:22px 16px}h1{margin:0;font-size:30px}h2{font-size:19px;margin:26px 0 10px}p{margin:4px 0 14px;color:#5A5F80}input{font:inherit;width:100%;padding:12px;border:1px solid #CDD2E4;border-radius:12px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g button{font:inherit;color:inherit;border:2px solid transparent;border-radius:14px;background:#fff;padding:10px 8px;cursor:pointer;min-width:0;overflow:hidden}.g button:hover,.g button:focus-visible{border-color:#4B3BE0;outline:0}.g button.on{background:#4B3BE0;color:#fff}.e{display:block;font-family:P,system-ui;font-size:42px;line-height:1.5;overflow-wrap:anywhere}.e.l{font-size:27px;line-height:1.7}.rtl{direction:rtl;unicode-bidi:bidi-override}b{display:block;overflow-wrap:anywhere}small{display:block;opacity:.75;overflow-wrap:anywhere}footer{font-size:13px;color:#5A5F80;padding:24px 0}[hidden]{display:none!important}</style></head>
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g button{font:inherit;color:inherit;border:2px solid transparent;border-radius:14px;background:#fff;padding:10px 8px;cursor:pointer;min-width:0;overflow:hidden}.g button:hover,.g button:focus-visible{border-color:#4B3BE0;outline:0}.g button.on{background:#4B3BE0;color:#fff}.e{display:block;font-family:P,system-ui;font-size:42px;line-height:1.5;overflow-wrap:anywhere}.e.l{font-size:27px;line-height:1.7}.rtl{direction:rtl;unicode-bidi:bidi-override}.nat{unicode-bidi:plaintext}.e.vlr,.e.vrl{writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;white-space:nowrap;line-height:1.3;margin:4px auto}.e.vrl{writing-mode:vertical-rl}.e.deb{text-orientation:upright}b{display:block;overflow-wrap:anywhere}small{display:block;opacity:.75;overflow-wrap:anywhere}footer{font-size:13px;color:#5A5F80;padding:24px 0}[hidden]{display:none!important}</style></head>
 <body><main><h1>${esc(P.nom)}</h1><p>${esc(T.touchez)}</p><input id="q" type="search" placeholder="${esc(T.chercher)}" aria-label="${esc(T.chercher)}"><div id="r"></div><footer>${esc(T.polInc)}</footer></main>
 <script>const D=${json},R=document.getElementById('r');let a=null,on=null,s={};D.forEach(([t,e,l,m,d])=>{if(!s[' '+t]){const c=document.createElement('section'),h=document.createElement('h2'),g=document.createElement('div');h.textContent=t;g.className='g';c.append(h,g);R.append(c);s[' '+t]=g}const b=document.createElement('button');for(const[k,x]of[['span',e],['b',l],['small',m]])if(x){const n=document.createElement(k);n.textContent=x;if(k==='span')n.className='e ${P.sens}'+([...x].length>4?' l':'');b.append(n)}b.q=(l+' '+m+' '+e).toLowerCase();b.onclick=()=>{if(a)a.pause();if(on)on.classList.remove('on');a=new Audio('data:audio/mpeg;base64,'+d);on=b;b.classList.add('on');a.onended=()=>b.classList.remove('on');a.play()};s[' '+t].append(b)});document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase().trim();for(const c of R.children){let n=0;for(const b of c.lastChild.children){b.hidden=!b.q.includes(q);if(!b.hidden)n++}c.hidden=!n}}<\/script></body></html>`;
   telecharger(new Blob([page], { type: 'text/html' }), (propre(P.nom) || 'script') + '-sound-page.html'); msg(T.pret(D.length), 'bon');
@@ -590,7 +603,8 @@ brancher('dPol', 'fPol', choisirPolice); brancher('dLex', 'fLex', choisirTable);
 $('lfr').onclick = () => parler('fr'); $('len').onclick = () => parler('en'); $('bMod').onclick = modele; $('bGo').onclick = commencer;
 $('cFeu').onchange = e => { table.i = +e.target.value; deviner(); majAccueil(); };
 for (const [id, k] of [['cEcr', 'ecr'], ['cLat', 'lat'], ['cSen', 'sen'], ['cThe', 'the']]) $(id).onchange = e => { table.c[k] = +e.target.value; table.let = null; majAccueil(); };
-$('oTit').onchange = e => { table.titres = e.target.checked; majAccueil(); }; $('oLet').onchange = e => { table.let = e.target.checked; majAccueil(); }; $('oInv').onchange = majAccueil;
+$('oTit').onchange = e => { table.titres = e.target.checked; majAccueil(); }; $('oLet').onchange = e => { table.let = e.target.checked; majAccueil(); };
+for (const r of document.querySelectorAll('[name=deja],[name=deb]')) r.onchange = majAccueil;
 for (const r of document.getElementsByName('sens')) r.onchange = majAccueil;
 $('bCont').onclick = ouvrirStudio;
 $('bNouv').onclick = async () => { if (!confirm(T.confNouv)) return; await vider('sons'); await vider('projet'); P = null; items = []; faits.clear(); muets.clear(); police = table = null; location.reload(); };
@@ -609,7 +623,7 @@ document.addEventListener('keydown', e => {
 });
 (async () => {
   try { langue = localStorage.getItem('sss-langue') || langue; } catch (e) {} if (!TX[langue]) langue = 'en';
-  try { db = await ouvrir(); await charger(); if (P) { await poserPolice(P.police.buf); police = { nom: P.police.nom, buf: P.police.buf, signes: await signesPolice(P.police.buf) }; $('cNom').value = P.nom; sens(P.sens); } } catch (e) { P = null; T = TX[langue]; erreur(T.eBase); }
+  try { db = await ouvrir(); await charger(); if (P) { await poserPolice(P.police.buf); police = { nom: P.police.nom, buf: P.police.buf, signes: await signesPolice(P.police.buf) }; $('cNom').value = P.nom; sens(P.sens === 'nat' ? 'rtl' : P.sens.slice(0, 3)); if (vertical(P.sens)) radio('deb', P.sens.endsWith('deb') ? '1' : '0'); } } catch (e) { P = null; T = TX[langue]; erreur(T.eBase); }
   parler(langue); document.documentElement.dataset.pret = '1';
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
