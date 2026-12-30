@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
-     Script Sound Studio 1.1.0 - Copyright (C) 2026 Mahamadou Issiaka MAIGA (MAIGUS) -->
+     Script Sound Studio 1.2.0 - Copyright (C) 2026 Mahamadou Issiaka MAIGA (MAIGUS) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -48,7 +48,7 @@ input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(-
 .ecr{font-family:"SSS Police",system-ui,sans-serif}
 fieldset{border:0;margin:14px 0 0;padding:0}legend{padding:0;font-weight:600}fieldset .choix{margin:6px 0 0}
 .compare{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:12px;table-layout:fixed}.compare th{font-size:14px;color:var(--doux);font-weight:600;text-align:center}.compare td{background:var(--fond);text-align:center;padding:8px;overflow:hidden}.compare td:first-child{border-radius:12px 0 0 12px;border-right:2px solid var(--carte)}.compare td:last-child{border-radius:0 12px 12px 0}.compare .ecr{font-size:34px;line-height:1.5;display:block;white-space:nowrap}.compare small{color:var(--doux);display:block;overflow-wrap:anywhere}
-.ecr.vlr,.ecr.vrl{writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;white-space:nowrap;vertical-align:middle}.ecr.vrl{writing-mode:vertical-rl}.ecr.deb{text-orientation:upright}
+.ecr.vlr,.ecr.vrl{writing-mode:vertical-lr;text-orientation:sideways;display:inline-block;white-space:nowrap;vertical-align:middle}.ecr.vrl{writing-mode:vertical-rl}.ecr.deb{text-orientation:upright}
 .carte .grand.vlr,.carte .grand.vrl{align-self:center;line-height:1.3;padding:14px 0}
 .ecr.nat{unicode-bidi:plaintext}
 .ecr.rtl{direction:rtl;unicode-bidi:bidi-override}
@@ -80,13 +80,25 @@ fieldset{border:0;margin:14px 0 0;padding:0}legend{padding:0;font-weight:600}fie
 .centre{justify-content:center}
 details{background:var(--carte);border-radius:16px;padding:14px 18px;margin-top:14px}summary{cursor:pointer;font-weight:600}details li{margin:6px 0}
 footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:var(--doux)}footer a{color:var(--violet)}
+.onglets{display:flex;gap:8px;margin:0 0 14px}.onglets button{flex:1;min-height:50px;border:2px solid var(--trait);border-radius:14px;background:var(--carte);font-weight:700;cursor:pointer}.onglets button[aria-selected=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+#ordre{color:var(--vert)}#bilan:empty{display:none}#pEco .intro{font-size:16px;margin:0 0 12px}
+.barreE{position:sticky;top:0;z-index:2;background:var(--fond);padding:8px 0;display:flex;gap:10px;align-items:center}.barreE label{flex:none}.barreE select{min-height:46px;flex:0 1 340px;padding:8px 12px;border:1px solid var(--trait);border-radius:12px;background:var(--carte);min-width:0}
+.groupe{padding:14px 0;scroll-margin-top:62px}.tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tete h2{margin:0;font-size:20px;overflow-wrap:anywhere}.tete .bout{padding:10px 16px}
+.sons{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.son{background:var(--carte);border:2px solid transparent;border-radius:14px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.son .ec{flex:1;border:0;background:none;text-align:start;padding:10px 12px 2px;cursor:pointer;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.signe{display:block;margin-bottom:auto}.signe .ecr{font-size:38px;line-height:1.5;display:block;text-align:start;overflow-wrap:anywhere}.signe .ecr.long{font-size:26px;line-height:1.7}.signe.debout{text-align:center}.signe.debout .ecr{display:inline-block;line-height:1.3;max-height:260px}
+.son b{font-size:18px;overflow-wrap:anywhere}.son small{color:var(--doux);font-size:14px;overflow-wrap:anywhere}.son .pq{color:#9A3412;font-weight:600}
+.bas{display:flex;flex-wrap:wrap;column-gap:14px;padding:0 12px 4px}.bas .lien{text-align:start;min-height:42px;padding:6px 0;font-size:14px}
+.son:hover{border-color:var(--trait)}.son.doute{border-color:#D9822B}.son.on{border-color:var(--violet);background:var(--violet2)}.son.vu{border-color:var(--encre)}
+@media (max-width:520px){.sons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.carte .grand{font-size:84px}.carte{min-height:220px}}
 </style>
 </head>
 <body>
 <header>
   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#191B3A"/><path d="M14 46V26a9 9 0 0 1 18 0v20M14 37h18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M41 28v11M48 21v25M55 29v9" stroke="#FF5C6C" stroke-width="5" stroke-linecap="round"/></svg>
-  <h1>Script Sound Studio<small>Version 1.1.0</small></h1>
+  <h1>Script Sound Studio<small>Version 1.2.0</small></h1>
   <div class="lang" role="group" aria-label="Language"><button id="lfr">FR</button><button id="len">EN</button></div>
 </header>
 <main id="accueil">
@@ -138,6 +150,8 @@ footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:
 <main id="studio" hidden>
   <div class="rang" style="margin-bottom:12px"><button class="bout c" id="bAcc" data-t="accueil"></button><strong id="nomP"></strong></div>
   <div class="barre"><i id="prog"></i></div><div class="compte" id="stat"></div>
+  <div class="onglets" role="tablist"><button role="tab" id="oEnr" aria-selected="true" data-t="ongEnr"></button><button role="tab" id="oEco" aria-selected="false" data-t="ongEco"></button></div>
+  <div id="pEnr">
   <div class="rang nav"><select id="selT"></select><button class="bout c" id="prev" data-t="prec"></button><button class="bout c" id="next" data-t="suiv"></button><button class="bout c" id="todo" data-t="afaire"></button></div>
   <div class="carte"><div class="haut"><span id="fait" class="fait"></span><span id="theme"></span><span id="num"></span></div><div class="grand ecr" id="grand"></div><div class="lat" id="lat" dir="auto"></div><div class="sens" id="sens" dir="auto"></div></div>
   <button class="voy" id="voy"><i></i><span id="voyT"></span></button>
@@ -145,10 +159,21 @@ footer{max-width:860px;margin:0 auto;padding:8px 18px 34px;font-size:14px;color:
   <div class="metre"><i id="lvl"></i></div>
   <div class="msg" id="msg" role="status"></div>
   <div class="rang centre"><button class="bout c" id="play" data-t="ecouter"></button><button class="bout c" id="del" data-t="effacer"></button><button class="bout c" id="muet"></button></div>
+  <div class="rang centre" style="margin-top:12px"><button class="bout v" id="revenir" data-t="revenir" hidden></button></div>
   <div class="choix centre" style="justify-content:center"><label><input type="checkbox" id="back" checked><span data-t="reecouter"></span></label><label><input type="checkbox" id="auto" checked><span data-t="passer"></span></label></div>
   <section class="bloc" style="margin-top:14px"><h2 data-t="t6"></h2><p data-t="p6"></p>
     <div class="rang"><button class="bout v" id="xPage" data-t="xpage"></button><button class="bout" id="xZip" data-t="xzip"></button></div></section>
   <details><summary data-t="aide"></summary><ol id="aideL"></ol></details>
+  </div>
+  <div id="pEco" hidden>
+    <p class="intro" data-t="ecoP"></p>
+    <div class="rang" style="margin-bottom:12px"><button class="bout v" id="nettoyer" hidden></button><button class="bout" id="verif" hidden></button><strong id="ordre" data-t="ordre" hidden></strong></div>
+    <div id="av" hidden><p id="avT" role="status"></p><div class="barre"><i id="avB"></i></div></div>
+    <p id="bilan" role="status"></p>
+    <div class="barreE" id="barreE"><label for="aller" data-t="aller"></label><select id="aller"></select></div>
+    <p id="vide" data-t="vide" hidden></p>
+    <div id="liste"></div>
+  </div>
 </main>
 <footer><span data-t="prive"></span><br>Created by Mahamadou Issiaka MAIGA (MAIGUS) - <span data-t="libre"></span> - <a href="https://github.com/maigus223/SCRIPT-SOUND-STUDIO" target="_blank" rel="noopener" data-t="code"></a></footer>
 
@@ -192,9 +217,15 @@ fr: {
  faible: 'Votre voix est presque inaudible. Rapprochez le micro et recommencez. Ce son n\'est pas gardé.', court: 'Enregistrement trop court, recommencez.', efface: x => 'Son effacé : ' + x, fini: 'Tout est enregistré. Téléchargez votre page sonore et votre .zip.',
  micro: 'Micro inaccessible. Autorisez le micro pour cette page dans votre navigateur, puis réessayez.', vieux: 'Ce navigateur ne permet pas d\'enregistrer. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.',
  inst: 'Installer l\'application', instP: 'Ajoutez Script Sound Studio à votre écran d\'accueil, utilisable hors connexion.', instB: 'Installer', instI: 'Sur iPhone ou iPad : ouvrez cette page dans Safari, touchez Partager, puis « Sur l\'écran d\'accueil ».',
- t6: 'Récupérer votre travail', p6: 'La page sonore : on touche une lettre ou un mot, on entend votre voix. Le .zip : tous les sons en MP3, leur liste, et la sauvegarde de votre travail.',
+ t6: 'Récupérer votre travail', p6: 'La page sonore : on touche une lettre ou un mot, on entend votre voix. Le .zip : tous les sons en MP3, vos enregistrements d\'origine, leur liste, et la sauvegarde de votre travail.',
  xpage: '⬇ Page sonore', xzip: '⬇ Sons et sauvegarde (.zip)', prep: 'Préparation du fichier...', rien: 'Enregistrez au moins un son d\'abord.', pret: n => 'Fichier prêt : ' + n + ' sons.',
- aide: 'Comment enregistrer', aideL: ['Appuyez sur « Enregistrer », dites le son ou le mot une seule fois, puis appuyez sur « Arrêter ».', 'Vous réentendez aussitôt votre voix, silences coupés. Si ce n\'est pas bon, appuyez sur « Enregistrer » pendant l\'écoute et redites-le.', 'Gardez le micro à environ 15 cm de la bouche, toujours à la même distance.', 'Certains signes ne se prononcent pas seuls, comme un accent ou une consonne muette : appuyez sur « Ne se prononce pas seul ».', 'Vous pouvez fermer la page : vos sons restent dans ce navigateur. Téléchargez le .zip après chaque séance, par sécurité.', 'Au clavier : Espace pour enregistrer et arrêter, Entrée pour écouter, flèches pour changer de son.'],
+ aide: 'Comment enregistrer', aideL: ['Appuyez sur « Enregistrer », dites le son ou le mot une seule fois, puis appuyez sur « Arrêter ».', 'Vous réentendez aussitôt votre voix, silences coupés. Si ce n\'est pas bon, appuyez sur « Enregistrer » pendant l\'écoute et redites-le.', 'Pour tout réécouter, ouvrez « Écouter » en haut. Les sons douteux y sont signalés, et votre enregistrement d\'origine est toujours gardé.', 'Gardez le micro à environ 15 cm de la bouche, toujours à la même distance.', 'Certains signes ne se prononcent pas seuls, comme un accent ou une consonne muette : appuyez sur « Ne se prononce pas seul ».', 'Vous pouvez fermer la page : vos sons restent dans ce navigateur. Téléchargez le .zip après chaque séance, par sécurité.', 'Au clavier : Espace pour enregistrer et arrêter, Entrée pour écouter, flèches pour changer de son.'],
+ eOnglet: 'Une ancienne version de l\'outil est ouverte dans un autre onglet. Fermez cet onglet pour continuer.',
+ ongEnr: '● Enregistrer', ongEco: '▶ Écouter', ecoP: 'Touchez une carte pour entendre le son. S\'il ne va pas, touchez « Refaire » : l\'enregistrement s\'ouvre sur ce mot.', aller: 'Aller à', vide: 'Aucun son pour le moment. Commencez par « Enregistrer ».',
+ tout: 'Tout écouter', stop: 'Arrêter', refaire: 'Refaire', cbon: 'C\'est bon', original: 'Revenir à l\'original', propre: 'Revenir au son nettoyé', estOriginal: 'son d\'origine', verifier: 'À vérifier : ', revenir: '← Revenir à Écouter', ordre: '✓ Tout est en ordre', voirTout: 'Voir tous les sons',
+ aVerif: n => 'À vérifier (' + n + ')', nettoyer: n => 'Nettoyer les sons de l\'ancienne version (' + n + ')', avance: (a, b) => 'Nettoyage : ' + a + ' / ' + b, fait2: n => n + (n > 1 ? ' sons mis' : ' son mis') + ' au même volume que les nouveaux. Les originaux sont gardés.',
+ refaites: x => 'Refaites « ' + x + ' » : appuyez sur « Enregistrer ».', ecouterCe: x => 'Écouter ' + x, dabord: 'Arrêtez d\'abord l\'enregistrement.', douteux: (x, d) => x + ' : à vérifier (' + d + '). Refaites-le, ou appuyez sur Suivant pour le garder.',
+ doutes: { sat: 'voix trop forte', deux: 'deux sons entendus', colle: 'petit bruit collé au son', bruit: 'beaucoup de bruit', coupe: 'son peut-être coupé' },
  prive: 'Votre police, votre lexique et votre voix restent sur votre appareil. Rien n\'est envoyé.', libre: 'Logiciel libre, GPL v3 ou ultérieure', code: 'Code source',
  ePol: 'Cette police ne s\'ouvre pas. Formats acceptés : .ttf, .otf, .woff, .woff2.', eLex: 'Ce tableau ne s\'ouvre pas. Enregistrez-le au format .xlsx ou .csv, puis réessayez.', eVide: 'Ce tableau est vide.', eZip: 'Ce fichier .zip ne vient pas de Script Sound Studio.', eBase: 'Ce navigateur bloque la sauvegarde. Quittez la navigation privée, puis réessayez.',
  polOk: (n, k) => n + (k ? ' - ' + k + ' signes' : ''), lexOk: (n, l) => n + ' - ' + l + ' lignes', lettresT: 'Signes', sansT: 'Mots', chercher: 'Chercher', touchez: 'Touchez pour écouter',
@@ -222,9 +253,15 @@ en: {
  faible: 'Your voice is barely audible. Bring the microphone closer and try again. This sound was not kept.', court: 'Recording too short, try again.', efface: x => 'Sound erased: ' + x, fini: 'Everything is recorded. Download your sound page and your .zip.',
  micro: 'The microphone is not available. Allow it for this page in your browser, then try again.', vieux: 'This browser cannot record. Use a recent version of Chrome, Edge, Firefox or Safari.',
  inst: 'Install the app', instP: 'Add Script Sound Studio to your home screen and use it offline.', instB: 'Install', instI: 'On iPhone or iPad: open this page in Safari, tap Share, then "Add to Home Screen".',
- t6: 'Get your work', p6: 'The sound page: touch a letter or a word and hear your voice. The .zip: all sounds as MP3, their list, and the backup of your work.',
+ t6: 'Get your work', p6: 'The sound page: touch a letter or a word and hear your voice. The .zip: all sounds as MP3, your original recordings, their list, and the backup of your work.',
  xpage: '⬇ Sound page', xzip: '⬇ Sounds and backup (.zip)', prep: 'Preparing the file...', rien: 'Record at least one sound first.', pret: n => 'File ready: ' + n + ' sounds.',
- aide: 'How to record', aideL: ['Press "Record", say the sound or the word once, then press "Stop".', 'You hear your voice right away, with the silences cut. If it is not right, press "Record" during playback and say it again.', 'Keep the microphone about 15 cm (6 in) from your mouth, always at the same distance.', 'Some signs are not pronounced on their own, such as an accent or a silent consonant: press "Not pronounced on its own".', 'You can close the page: your sounds stay in this browser. Download the .zip after each session, to be safe.', 'Keyboard: Space to record and stop, Enter to listen, arrows to change sound.'],
+ aide: 'How to record', aideL: ['Press "Record", say the sound or the word once, then press "Stop".', 'You hear your voice right away, with the silences cut. If it is not right, press "Record" during playback and say it again.', 'To hear everything again, open "Listen" at the top. Doubtful sounds are flagged there, and your original recording is always kept.', 'Keep the microphone about 15 cm (6 in) from your mouth, always at the same distance.', 'Some signs are not pronounced on their own, such as an accent or a silent consonant: press "Not pronounced on its own".', 'You can close the page: your sounds stay in this browser. Download the .zip after each session, to be safe.', 'Keyboard: Space to record and stop, Enter to listen, arrows to change sound.'],
+ eOnglet: 'An older version of the tool is open in another tab. Close that tab to continue.',
+ ongEnr: '● Record', ongEco: '▶ Listen', ecoP: 'Touch a card to hear the sound. If it is not right, touch "Redo": recording opens on that word.', aller: 'Go to', vide: 'No sound yet. Start with "Record".',
+ tout: 'Listen to all', stop: 'Stop', refaire: 'Redo', cbon: 'It is fine', original: 'Back to the original', propre: 'Back to the cleaned sound', estOriginal: 'original sound', verifier: 'To check: ', revenir: '← Back to Listen', ordre: '✓ Everything is in order', voirTout: 'Show all sounds',
+ aVerif: n => 'To check (' + n + ')', nettoyer: n => 'Clean the sounds from the older version (' + n + ')', avance: (a, b) => 'Cleaning: ' + a + ' / ' + b, fait2: n => n + (n > 1 ? ' sounds' : ' sound') + ' set to the same volume as the new ones. The originals are kept.',
+ refaites: x => 'Record "' + x + '" again: press "Record".', ecouterCe: x => 'Listen to ' + x, dabord: 'Stop the recording first.', douteux: (x, d) => x + ': to check (' + d + '). Record it again, or press Next to keep it.',
+ doutes: { sat: 'voice too loud', deux: 'two sounds heard', colle: 'small noise next to the sound', bruit: 'a lot of noise', coupe: 'sound may be cut off' },
  prive: 'Your font, your word list and your voice stay on your device. Nothing is sent.', libre: 'Free software, GPL v3 or later', code: 'Source code',
  ePol: 'This font cannot be opened. Accepted formats: .ttf, .otf, .woff, .woff2.', eLex: 'This table cannot be opened. Save it as .xlsx or .csv, then try again.', eVide: 'This table is empty.', eZip: 'This .zip file does not come from Script Sound Studio.', eBase: 'This browser is blocking storage. Leave private browsing, then try again.',
  polOk: (n, k) => n + (k ? ' - ' + k + ' signs' : ''), lexOk: (n, l) => n + ' - ' + l + ' rows', lettresT: 'Signs', sansT: 'Words', chercher: 'Search', touchez: 'Touch to listen',
@@ -337,9 +374,14 @@ async function poserPolice(buf) {
 
 // ===================== Sauvegarde sur l'appareil (IndexedDB)
 let db;
-const ouvrir = () => new Promise((ok, ko) => { const r = indexedDB.open('script-sound-studio', 1); r.onupgradeneeded = () => { r.result.createObjectStore('projet'); r.result.createObjectStore('sons'); }; r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const ouvrir = () => new Promise((ok, ko) => { const r = indexedDB.open('script-sound-studio', 2); r.onupgradeneeded = () => { for (const s of ['projet', 'sons', 'bruts', 'infos']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => erreur(T.eOnglet); r.onsuccess = () => { erreur(); r.result.onversionchange = () => { r.result.close(); location.reload(); }; ok(r.result); }; r.onerror = () => ko(r.error); });
 const op = (store, mode, f) => new Promise((ok, ko) => { const t = db.transaction(store, mode), r = f(t.objectStore(store)); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => ko(t.error); });
 const lire = (s, k) => op(s, 'readonly', o => o.get(k)), ecrire = (s, k, v) => op(s, 'readwrite', o => o.put(v, k)), oter = (s, k) => op(s, 'readwrite', o => o.delete(k)), vider = s => op(s, 'readwrite', o => o.clear()), cles = s => op(s, 'readonly', o => o.getAllKeys());
+// sons : le son choisi, en MP3. bruts : l'enregistrement d'origine. infos : { doute, vu, brut } ; sans infos, le son vient d'une version 1.0 ou 1.1.
+let infos = new Map();
+const SONS = ['sons', 'bruts', 'infos'], noter = (k, i) => { infos.set(k, i); return ecrire('infos', k, i); };
+async function oterSon(k) { for (const s of SONS) await oter(s, k); infos.delete(k); }
+async function deplacer(de, a) { for (const s of SONS) { const v = await lire(s, de); if (v !== undefined) await ecrire(s, a, v); await oter(s, de); } }
 
 // ===================== Accueil
 let police = null, table = null, P = null, items = [], faits = new Set(), muets = new Set(); // P : projet en cours
@@ -388,8 +430,8 @@ function fabriquer() { // du tableau vers la liste des sons
     if (c.the >= 0 && l[c.the]) theme = nfc(l[c.the]);
     if (!e && !lat) continue; const brut = e; if (inv) e = retourner(e);
     for (const g of signes(e)) if (/[\p{L}\p{M}\p{Co}\p{So}]/u.test(g) && horsLatin(g)) S.set(g, 1);
-    const k = e + '|' + lat, d = vus.get(k);
-    if (d) { if (sn && !d.sens.split(' ; ').includes(sn)) d.sens += (d.sens ? ' ; ' : '') + sn; } else vus.set(k, { k, e, brut, lat, sens: sn, th: theme || T.sansT });
+    const k = e + '|' + lat, th = theme || T.sansT, d = vus.get(k + '|' + th); // un mot présent dans deux thèmes reste dans les deux, avec un seul son
+    if (d) { if (sn && !d.sens.split(' ; ').includes(sn)) d.sens += (d.sens ? ' ; ' : '') + sn; } else vus.set(k + '|' + th, { k, e, brut, lat, sens: sn, th });
   }
   const mots = [...vus.values()], deja = new Set(mots.map(m => m.e)), sig = [...S.keys()].filter(g => !deja.has(g)).sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
   if (table.let === null) table.let = sig.length > 0 && sig.length < 400 && !mots.some(m => signes(m.e).length === 1 && /lett|sign|alphab|voy|vow|conson/i.test(m.th));
@@ -411,7 +453,7 @@ function majAccueil() {
   for (const s of $('ape').querySelectorAll('.ecr')) for (let t = 34; (/ v[lr]/.test(s.className) ? s.offsetHeight > 190 : s.scrollWidth > s.clientWidth) && t > 12;) s.style.fontSize = (t -= 4) + 'px';
   const abs = police?.signes ? [...new Set(r.items.flatMap(i => [...i.e]))].filter(c => c.trim() && horsLatin(c) && !police.signes.has(c.codePointAt(0))) : [];
   $('manque').hidden = !abs.length; $('manque').textContent = T.manque(abs.length, abs.slice(0, 12).map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase()).join(', '));
-  $('cptLex').textContent = T.cpt(r.items.length, new Set(r.items.map(i => i.th)).size); $('bGo').disabled = !r.items.length;
+  $('cptLex').textContent = T.cpt(new Set(r.items.map(i => i.k)).size, new Set(r.items.map(i => i.th)).size); $('bGo').disabled = !r.items.length;
 }
 async function commencer() {
   const avant = P?.items ? new Set(P.muets || []) : new Set();
@@ -419,12 +461,13 @@ async function commencer() {
   try { await ecrire('projet', 'p', P); } catch (e) { return erreur(T.eBase); }
   navigator.storage?.persist?.().catch(() => {});
   const la = new Set(await cles('sons')), ici = new Set(P.items.map(i => i.k)); // sons enregistrés avant un changement de sens : on les garde reliés au même mot
-  for (const i of P.items) { const v = retourner(i.e) + '|' + i.lat; if (!la.has(i.k) && la.has(v) && !ici.has(v)) { await ecrire('sons', i.k, await lire('sons', v)); await oter('sons', v); } }
+  for (const i of P.items) { const v = retourner(i.e) + '|' + i.lat; if (!la.has(i.k) && la.has(v) && !ici.has(v)) { await deplacer(v, i.k); la.add(i.k); la.delete(v); } }
   await charger(); ouvrirStudio();
 }
 async function charger() {
   P = await lire('projet', 'p'); if (!P) { items = []; return; }
-  items = P.items; muets = new Set(P.muets); const ids = new Set(items.map(i => i.k)); faits = new Set((await cles('sons')).filter(k => ids.has(k)));
+  items = P.items; muets = new Set(P.muets); const ids = new Set(items.map(i => i.k)); faits = new Set((await cles('sons')).filter(k => ids.has(k))); infos = new Map();
+  await new Promise((ok, ko) => { const c = db.transaction('infos').objectStore('infos').openCursor(); c.onsuccess = () => { const x = c.result; if (!x) return ok(); infos.set(x.key, x.value); x.continue(); }; c.onerror = () => ko(c.error); });
 }
 const sauver = () => { P.muets = [...muets]; P.idx = idx; return ecrire('projet', 'p', P); };
 function majReprise() { const o = !!P; $('blocReprise').hidden = !o; if (o) { $('repTitre').textContent = T.repris(P.nom); $('repInfo').textContent = T.repInfo(nbFaits(), aFaire().length); } }
@@ -443,9 +486,9 @@ function telecharger(blob, nom) { const a = document.createElement('a'); a.href 
 
 // ===================== Studio
 let idx = 0, rec = null, chunks = [], stream = null, ctx = null, ana = null, niveaux = [], etat = '', lecture = null;
-const aFaire = () => items.filter(i => !muets.has(i.k)), nbFaits = () => aFaire().filter(i => faits.has(i.k)).length, nomDe = i => i.lat || i.e || i.sens;
+const uniques = l => { const v = new Set(); return l.filter(i => !v.has(i.k) && v.add(i.k)); }, aFaire = () => uniques(items.filter(i => !muets.has(i.k))), nbFaits = () => aFaire().filter(i => faits.has(i.k)).length, nomDe = i => i.lat || i.e || i.sens;
 function vue(s) { $('accueil').hidden = s; $('studio').hidden = !s; scrollTo(0, 0); }
-function ouvrirStudio() { idx = Math.min(P.idx || 0, items.length - 1); $('nomP').textContent = P.nom; msg(''); vue(true); themes(); show(); }
+function ouvrirStudio() { idx = Math.min(P.idx || 0, items.length - 1); $('nomP').textContent = P.nom; msg(''); vue(true); themes(); page('enr'); }
 function themes() { const t = [...new Set(items.map(i => i.th))]; $('selT').innerHTML = t.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); }
 function show() {
   const it = items[idx], ok = faits.has(it.k), mu = muets.has(it.k), g = $('grand');
@@ -456,7 +499,7 @@ function show() {
   $('lat').textContent = it.lat; $('sens').textContent = it.sens;
   $('play').disabled = $('del').disabled = !ok; $('rec').disabled = mu; $('muet').textContent = mu ? T.demuet : T.muet;
   $('prev').disabled = idx === 0; $('next').disabled = idx === items.length - 1;
-  const A = aFaire(), n = nbFaits(), th = new Map(); for (const i of A) { const x = th.get(i.th) || [0, 0]; x[1]++; if (faits.has(i.k)) x[0]++; th.set(i.th, x); }
+  const A = aFaire(), n = nbFaits(), th = new Map(); for (const i of items) { if (muets.has(i.k)) continue; const x = th.get(i.th) || [0, 0]; x[1]++; if (faits.has(i.k)) x[0]++; th.set(i.th, x); }
   for (const o of $('selT').options) { const [a, b] = th.get(o.value) || [0, 0]; o.textContent = (a === b ? '✓ ' : '') + o.value + ' (' + a + '/' + b + ')'; } $('selT').value = it.th;
   $('prog').style.width = 100 * n / (A.length || 1) + '%'; $('stat').textContent = n + ' / ' + A.length;
   $('rec').textContent = rec ? T.arreter : T.enregistrer;
@@ -496,15 +539,74 @@ async function basculer() {
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = async () => {
     const b = new Blob(chunks, { type: rec.mimeType }); rec = null; $('rec').classList.remove('on'); $('rec').textContent = T.enregistrer; let c;
-    try { const a = await ctx.decodeAudioData(await b.arrayBuffer()); c = nettoyer(a.getChannelData(0), a.sampleRate); } catch (e) { c = { r: 'court' }; }
-    if (c.r === 'court' || c.r === 'faible') return msg(T[c.r], 'mauvais');
-    noterVoix(c.voix); const mp3 = enMp3(c.x, c.fs);
-    try { await ecrire('sons', it.k, mp3); } catch (e) { return msg(T.eBase, 'mauvais'); }
-    faits.add(it.k); show(); msg(T[c.r](nomDe(it)), c.r === 'bon' ? 'bon' : 'mauvais');
+    try { const x = await NET.lire(b); c = x.length < NET.SR * .3 ? { r: 'court' } : NET.traiter(x) || { r: 'faible' }; } catch (e) { c = { r: 'court' }; }
+    if (c.r) return msg(T[c.r], 'mauvais');
+    const D = c.doute; c.r = D.includes('sat') ? 'fort' : D.includes('bruit') ? 'bruit' : D.includes('deux') || D.includes('coupe') ? 'douteux' : 'bon';
+    noterVoix(c.voix);
+    try { await ecrire('bruts', it.k, b); await ecrire('sons', it.k, enMp3(c.y, NET.SR)); await noter(it.k, { doute: D }); } catch (e) { return msg(T.eBase, 'mauvais'); }
+    faits.add(it.k); show(); msg(T[c.r](nomDe(it), D.map(d => T.doutes[d]).join(', ')), c.r === 'bon' ? 'bon' : 'mauvais');
     if ($('back').checked) await jouer(it.k);
-    if (c.r === 'bon' && $('auto').checked && !rec && items[idx] === it) prochain();
+    if (c.r === 'bon' && $('auto').checked && !rec && !retour && items[idx] === it) prochain();
   };
   rec.start(); $('rec').classList.add('on'); $('rec').textContent = T.arreter; msg(T.parlez);
+}
+// ---------- page Écouter
+let tour = 0, retour = null, seulement = false, occupe = false;
+const douteux = k => { const i = infos.get(k); return !!(i && i.doute?.length && !i.vu && !i.brut); }, anciens = () => [...faits].filter(k => !infos.has(k));
+function silence() { tour++; if (lecture) { lecture.pause(); lecture = null; } for (const e of document.querySelectorAll('.son.on')) e.classList.remove('on'); for (const b of document.querySelectorAll('.tout')) b.textContent = T.tout; }
+function page(p) {
+  if (rec) return msg(T.dabord, 'mauvais'); if (occupe) return;
+  silence(); $('pEnr').hidden = p !== 'enr'; $('pEco').hidden = p !== 'eco'; $('oEnr').setAttribute('aria-selected', p === 'enr'); $('oEco').setAttribute('aria-selected', p === 'eco');
+  if (p === 'enr') { $('revenir').hidden = !retour; show(); return scrollTo(0, 0); }
+  $('bilan').textContent = ''; const r = retour; retour = null; remplir(); const c = r && $(r); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('vu'); } else scrollTo(0, 0);
+}
+async function jouerCarte(it, c, t) {
+  const b = await lire('sons', it.k); if (!b || t !== tour) return false; const a = lecture = new Audio(URL.createObjectURL(b)); c.classList.add('on');
+  return new Promise(ok => { const fin = v => { URL.revokeObjectURL(a.src); c.classList.remove('on'); if (lecture === a) lecture = null; ok(v && t === tour); }; a.onended = () => fin(true); a.onerror = () => fin(false); a.onpause = () => { if (!a.ended) fin(false); }; a.play().catch(() => fin(false)); });
+}
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+function remplir() {
+  const nd = [...faits].filter(k => !muets.has(k) && douteux(k)).length, na = anciens().length, z = $('liste'), G = new Map(); if (!nd) seulement = false;
+  $('verif').hidden = !nd; $('verif').textContent = seulement ? T.voirTout : T.aVerif(nd); $('nettoyer').hidden = !na; $('nettoyer').textContent = T.nettoyer(na); $('ordre').hidden = na > 0 || nd > 0 || !faits.size;
+  items.forEach((it, i) => { if (muets.has(it.k)) return; if (!G.has(it.th)) G.set(it.th, []); G.get(it.th).push([it, i]); });
+  z.textContent = ''; $('aller').textContent = ''; let q = 0;
+  for (const [nom, tous] of G) {
+    const l = tous.filter(([it]) => faits.has(it.k) && (!seulement || douteux(it.k))); if (!l.length) continue;
+    const s = el('section', 'groupe'), t = el('div', 'tete'), b = el('button', 'bout c tout', T.tout), d = el('div', 'sons'), n = l.length + (seulement ? '' : ' / ' + tous.length);
+    s.id = 'g' + q++; const o = el('option', '', nom + ' (' + n + ')'); o.value = s.id; $('aller').append(o); t.append(el('h2', '', nom + ' - ' + n), b);
+    const cartes = l.map(([it, i]) => {
+      const c = el('div', 'son'), p = el('button', 'ec'), bas = el('div', 'bas'), r = el('button', 'lien', T.refaire), f = infos.get(it.k); c.id = 's' + i;
+      if (it.e) { const m = el('span', 'signe' + (vertical(P.sens) ? ' debout' : '')); m.append(el('span', 'ecr ' + P.sens + (signes(it.e).length > 5 ? ' long' : ''), it.e)); p.append(m); }
+      if (it.lat) p.append(el('b', '', it.lat)); if (it.sens) p.append(el('small', '', it.sens)); p.setAttribute('aria-label', T.ecouterCe(nomDe(it)));
+      p.onclick = () => { silence(); jouerCarte(it, c, tour); };
+      r.onclick = () => { silence(); idx = i; retour = c.id; page('enr'); msg(T.refaites(nomDe(it))); }; bas.append(r);
+      if (douteux(it.k)) { c.classList.add('doute'); p.append(el('small', 'pq', T.verifier + f.doute.map(x => T.doutes[x]).join(', '))); const v = el('button', 'lien', T.cbon); v.onclick = async () => { await noter(it.k, { ...f, vu: true }); refaireListe(); }; bas.append(v); }
+      if (f) { const v = el('button', 'lien', f.brut ? T.propre : T.original); if (f.brut) p.append(el('small', '', T.estOriginal)); v.onclick = () => choisir(it.k, !f.brut, c.id); bas.append(v); }
+      c.append(p, bas); d.append(c); return c;
+    });
+    b.onclick = async () => { const arret = b.textContent === T.stop; silence(); if (arret) return; const t = tour; b.textContent = T.stop; for (let k = 0; k < l.length; k++) { cartes[k].scrollIntoView({ block: 'nearest' }); if (!await jouerCarte(l[k][0], cartes[k], t)) break; await new Promise(r => setTimeout(r, 250)); if (t !== tour) break; } if (t === tour) silence(); };
+    s.append(t, d); z.append(s);
+  }
+  $('vide').hidden = q > 0; $('barreE').hidden = !q;
+}
+function refaireListe() { const y = scrollY; remplir(); scrollTo(0, y); }
+async function choisir(k, brut, id) { // le son d'origine, ou le son nettoyé
+  if (occupe) return; occupe = true;
+  try {
+    const b = await lire('bruts', k), f = infos.get(k); let m;
+    if (f.ancien) m = brut ? b : enMp3(NET.volume(await NET.lire(b)), NET.SR);
+    else { const x = await NET.lire(b); m = enMp3(brut ? x : NET.traiter(x).y, NET.SR); }
+    await ecrire('sons', k, m); await noter(k, { ...f, brut });
+  } catch (e) { $('bilan').textContent = T.eBase; }
+  occupe = false; silence(); refaireListe(); const c = $(id), i = c && items[+id.slice(1)]; if (i) jouerCarte(i, c, tour);
+}
+async function nettoyerAnciens() { // sons des versions 1.0 et 1.1 : même volume que les nouveaux, original gardé
+  if (occupe) return; silence(); occupe = true; const l = anciens(); let n = 0; $('av').hidden = false;
+  for (const k of l) {
+    $('avT').textContent = T.avance(n + 1, l.length); $('avB').style.width = 100 * n / l.length + '%'; await new Promise(r => setTimeout(r, 0));
+    try { const b = await lire('sons', k), m = enMp3(NET.volume(await NET.lire(b)), NET.SR); await ecrire('bruts', k, b); await ecrire('sons', k, m); await noter(k, { doute: [], ancien: true }); n++; } catch (e) { $('bilan').textContent = T.eBase; break; }
+  }
+  occupe = false; $('av').hidden = true; remplir(); if (n) $('bilan').textContent = T.fait2(n);
 }
 function jouer(k) {
   return lire('sons', k).then(b => new Promise(ok => {
@@ -514,26 +616,70 @@ function jouer(k) {
   }));
 }
 
-// ---------- nettoyage : on garde la voix, on coupe les silences, on égalise le volume
-function nettoyer(src, fs) {
-  const h = Math.round(fs / 100), n = Math.floor(src.length / h); if (n < 25) return { r: 'court' };
-  const x = new Float32Array(src.length), w = 2 * Math.PI * 80 / fs, al = Math.sin(w) / Math.SQRT2, co = Math.cos(w), a0 = 1 + al; let x1 = 0, x2 = 0, y1 = 0, y2 = 0, sat = 0;
-  for (let i = 0; i < src.length; i++) { const s = src[i]; if (Math.abs(s) > 0.995) sat++; const y = ((1 + co) / 2 * (s + x2) - (1 + co) * x1 + 2 * co * y1 - (1 - al) * y2) / a0; x2 = x1; x1 = s; y2 = y1; y1 = y; x[i] = y; }
-  const e0 = new Float32Array(n); for (let i = 0; i < n; i++) { let q = 0; for (let k = i * h; k < (i + 1) * h; k++) q += x[k] * x[k]; e0[i] = 10 * Math.log10(q / h + 1e-14); }
-  const e = e0.map((v, i) => (e0[Math.max(0, i - 1)] + v + e0[Math.min(n - 1, i + 1)]) / 3), mil = [...e.slice(8, n - 8)].sort((a, b) => a - b), q = p => mil[Math.floor(p * (mil.length - 1))];
-  const voix = q(0.97), fond = q(0.2); if (voix < -65 || voix - fond < 12) return { r: 'faible' }; // rien ne ressort du bruit de fond
-  const seuil = Math.max(fond + 10, voix - 28), seg = [];
-  for (let i = 0, d = -1; i <= n; i++) { const on = i < n && e[i] > seuil; if (on && d < 0) d = i; if (!on && d >= 0) { seg.push([d, i]); d = -1; } }
-  const m = []; for (const s of seg) { if (m.length && s[0] - m[m.length - 1][1] < 28) m[m.length - 1][1] = s[1]; else m.push([...s]); }
-  const pw = m.map(([a, b]) => { let s = 0; for (let i = a; i < b; i++) s += 10 ** (e[i] / 10); return s; }), pm = Math.max(...pw), bons = m.filter((_, i) => pw[i] > pm * 0.06);
-  let d0 = bons[0][0], f0 = bons[bons.length - 1][1]; // un bruit collé avant ou après la voix est coupé
-  const bord = z => { const b = [...z].sort((a, c) => a - c)[z.length >> 1]; return Math.max(voix - 24, b < voix - 18 ? b + 8 : -99); }, b1 = bord(e.slice(8, 38)), b2 = bord(e.slice(Math.max(0, n - 38), n - 8));
-  while (d0 < f0 && e[d0] < b1) d0++; while (f0 > d0 + 1 && e[f0 - 1] < b2) f0--;
-  const A = Math.max(0, d0 * h - Math.round(0.09 * fs)), B = Math.min(x.length, f0 * h + Math.round(0.16 * fs)), y = x.slice(A, B);
-  const act = [...e.slice(d0, f0)], mx = Math.max(...act), forts = act.filter(v => v > mx - 15), g = 10 ** ((-19 - forts.reduce((a, b) => a + b, 0) / forts.length) / 20), fi = Math.round(0.012 * fs), fo = Math.round(0.05 * fs);
-  for (let i = 0; i < y.length; i++) { let v = y[i] * g; const a = Math.abs(v); if (a > 0.6) v = Math.sign(v) * (0.6 + 0.3 * Math.tanh((a - 0.6) / 0.3)); y[i] = v * Math.min(1, i / fi, (y.length - 1 - i) / fo); }
-  return { r: sat > fs * 0.01 ? 'fort' : voix - fond < ECART ? 'bruit' : 'bon', x: y, fs, voix, a: A / fs, b: B / fs };
-}
+// ---------- nettoyage : on garde la voix, on coupe les silences, on réduit le souffle, on égalise le volume
+const NET = (() => {
+  const SR = 48000, H = 240, CIBLE = -18;
+  function filtre(x, b, a) { const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; } return y; }
+  function passeHaut(x, f, q) { const w = 2 * Math.PI * f / SR, c = Math.cos(w), al = Math.sin(w) / 2 / q, a0 = 1 + al; return filtre(x, [(1 + c) / 2 / a0, -(1 + c) / a0, (1 + c) / 2 / a0], [1, -2 * c / a0, (1 - al) / a0]); }
+  const oreille = x => filtre(filtre(x, [1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585]), [1, -2, 1], [1, -1.99004745483398, .99007225036621]); // UIT-R BS.1770
+  function niveaux(x) { const n = Math.floor(x.length / H), e = new Float32Array(n), r = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = i * H; k < (i + 1) * H; k++) s += x[k] * x[k]; e[i] = 10 * Math.log10(s / H + 1e-12); } for (let i = 0; i < n; i++) { let s = 0, c = 0; for (let k = Math.max(0, i - 2); k <= Math.min(n - 1, i + 2); k++) { s += e[k]; c++; } r[i] = s / c; } return r; }
+  const centile = (l, p) => { const t = Float32Array.from(l).sort(); return t[Math.min(t.length - 1, Math.floor(t.length * p))]; };
+  // morceaux au-dessus d'un seuil, réunis si l'écart est court
+  function morceaux(s, th, ecart) { const g = []; let d = -1; for (let i = 0; i <= s.length; i++) { const o = i < s.length && s[i] > th; if (o && d < 0) d = i; if (!o && d >= 0) { if (g.length && d - g[g.length - 1][1] < ecart) g[g.length - 1][1] = i; else g.push([d, i]); d = -1; } } return g; }
+  const energie = (s, [a, b]) => { let t = 0; for (let i = a; i < b; i++) t += 10 ** (s[i] / 10); return t; };
+  function fft(re, im, inv) { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } } for (let l = 2; l <= n; l <<= 1) { const w = (inv ? 2 : -2) * Math.PI / l, wr = Math.cos(w), wi = Math.sin(w); for (let i = 0; i < n; i += l) { let cr = 1, ci = 0; for (let k = 0; k < l / 2; k++) { const p = i + k, q = p + l / 2, tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr; re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti; const c = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = c; } } } }
+  // souffle : -10 dB au plus, là où il n'y a que du bruit ; la voix n'est pas touchée
+  function souffle(x, calme) {
+    const N = 1024, P = 256, F = N / 2 + 1, w = Float32Array.from({ length: N }, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / N)), n = Math.floor((x.length - N) / P); if (n < 8) return x;
+    const bruit = new Float64Array(F); let c = 0; const re = new Float64Array(N), im = new Float64Array(N);
+    for (let t = 0; t < n; t++) { const i = Math.floor((t * P + N / 2) / H); if (!calme(i)) continue; for (let k = 0; k < N; k++) { re[k] = x[t * P + k] * w[k]; im[k] = 0; } fft(re, im); for (let k = 0; k < F; k++) bruit[k] += re[k] * re[k] + im[k] * im[k]; c++; }
+    if (c < 8) return x;
+    const y = new Float32Array(x.length), g = new Float64Array(F).fill(1), bas = 10 ** (-10 / 20);
+    for (let k = 0; k < F; k++) bruit[k] /= c;
+    for (let t = 0; t < n; t++) {
+      for (let k = 0; k < N; k++) { re[k] = x[t * P + k] * w[k]; im[k] = 0; } fft(re, im);
+      for (let k = 0; k < F; k++) { const r = (re[k] * re[k] + im[k] * im[k]) / (bruit[k] + 1e-20), v = Math.max(bas, Math.min(1, 1 - 2.5 / (r + 1e-9))); g[k] = v > g[k] ? .3 * g[k] + .7 * v : .75 * g[k] + .25 * v; }
+      for (let k = 0; k < F; k++) { const G = (g[Math.max(0, k - 1)] + 2 * g[k] + g[Math.min(F - 1, k + 1)]) / 4; re[k] *= G; im[k] *= G; if (k && k < N / 2) { re[N - k] *= G; im[N - k] *= G; } }
+      fft(re, im, true); for (let k = 0; k < N; k++) y[t * P + k] += re[k] / N * w[k] / 1.5;
+    }
+    return y;
+  }
+  function regler(y) { // même volume pour tous, sans jamais saturer
+    const f = niveaux(oreille(y)); let m = -99, q = 0, c = 0; for (const v of f) m = Math.max(m, v); for (const v of f) if (v > m - 12) { q += 10 ** (v / 10); c++; }
+    const gain = 10 ** ((CIBLE - 10 * Math.log10(q / c)) / 20), L = .7; for (let i = 0; i < y.length; i++) { const v = y[i] * gain, u = Math.abs(v); y[i] = u > L ? Math.sign(v) * (L + .19 * Math.tanh((u - L) / .19)) : v; }
+  }
+  async function lire(blob) { const b = await new OfflineAudioContext(1, 1, SR).decodeAudioData(await blob.arrayBuffer()); return b.getChannelData(0); }
+  function traiter(brut) {
+    const doute = []; let x = passeHaut(passeHaut(brut, 75, .54), 75, 1.31);
+    const s = niveaux(passeHaut(passeHaut(x, 250, .54), 250, 1.31)), fond = centile(s.subarray(20, -20), .2);
+    let pic = -99; for (let i = 20; i < s.length - 10; i++) pic = Math.max(pic, s[i]);
+    const voix = centile(niveaux(x), .97); if (s.length < 60 || pic - fond < 14 || voix < -65) return null;
+    // le mot : le groupe de sons qui a le plus d'énergie
+    const g = morceaux(s, Math.max(fond + 9, pic - 36), 40), mot = g.reduce((a, b) => energie(s, b) > energie(s, a) ? b : a), E = energie(s, mot);
+    pic = -99; for (let i = mot[0]; i < mot[1]; i++) pic = Math.max(pic, s[i]);
+    const dans = (th, e) => morceaux(s.subarray(mot[0], mot[1]), th, e).map(m => [m[0] + mot[0], m[1] + mot[0]]);
+    const corps = dans(pic - 18, 56).reduce((a, b) => energie(s, b) > energie(s, a) ? b : a);
+    const large = dans(Math.max(fond + 9, pic - 36), 14).find(m => m[0] <= corps[0] && m[1] >= corps[1]) || corps;
+    const fin = dans(Math.max(fond + 9, pic - 30), 12).filter(m => m[0] <= corps[1] - 1 && m[1] >= corps[1]).pop() || corps;
+    let a = Math.max(large[0], corps[0] - 60), b = Math.min(fin[1], corps[1] + 38);
+    // une phrase dite avec une pause reste entière : on garde aussi les autres morceaux de voix
+    const voixs = g.filter(m => m !== mot && energie(s, m) > E * .08 && Math.max(...s.subarray(m[0], m[1])) > pic - 14);
+    if (voixs.length) { a = Math.min(a, voixs[0][0]); b = Math.max(b, Math.min(voixs[voixs.length - 1][1], s.length)); doute.push('deux'); }
+    let sat = 0; for (let i = a * H; i < b * H; i++) if (Math.abs(brut[i]) > .985) sat++;
+    if (sat > 12) doute.push('sat');
+    if (large[0] < corps[0] - 50 || fin[1] > corps[1] + 47) doute.push('colle');
+    if (pic - fond < 30) doute.push('bruit');
+    if (a < 4 || b > s.length - 4) doute.push('coupe');
+    x = souffle(x, i => i > 20 && i < s.length - 20 && s[i] < fond + 6);
+    const A = Math.max(0, a * H - Math.round(.06 * SR)), Z = Math.min(x.length, b * H + Math.round(.12 * SR)), y = x.slice(A, Z);
+    regler(y);
+    const e = Math.round(.012 * SR), o = Math.round(.07 * SR); for (let i = 0; i < e; i++) y[i] *= i / e; for (let i = 0; i < o; i++) y[y.length - 1 - i] *= (i / o) ** 1.5;
+    return { y, doute, voix, a: A / SR, b: Z / SR };
+  }
+  // sons des versions 1.0 et 1.1, déjà coupés : seulement le volume
+  function volume(x) { const y = Float32Array.from(x); regler(y); return y; }
+  return { lire, traiter, volume, SR };
+})();
 function enMp3(x, fs) {
   const F = [48000, 44100, 32000].includes(fs) ? fs : 44100; if (F !== fs) { const r = fs / F, y = new Float32Array(Math.floor(x.length / r)); for (let i = 0; i < y.length; i++) { const p = i * r, k = Math.floor(p); y[i] = x[k] + ((x[k + 1] ?? x[k]) - x[k]) * (p - k); } x = y; }
   const s = Int16Array.from(x, v => Math.max(-1, Math.min(1, v)) * 32767), enc = new lamejs.Mp3Encoder(1, F, 96), out = [];
@@ -547,10 +693,15 @@ const codes = s => [...s].map(c => c.codePointAt(0).toString(16).toUpperCase()).
 const cheminSon = (it, i) => 'sounds/' + String(i + 1).padStart(4, '0') + '_' + (propre(it.lat) || codes(it.e)) + '.mp3';
 async function exporterZip() {
   if (!faits.size) return msg(T.rien, 'mauvais'); msg(T.prep); await sauver();
-  const q = s => '"' + String(s).replace(/"/g, '""') + '"', L = [[...T.mod, 'File'].map(q).join(',')], F = []; let n = 0;
-  for (let i = 0; i < items.length; i++) { const it = items[i], b = faits.has(it.k) && !muets.has(it.k) ? await lire('sons', it.k) : null, c = b ? cheminSon(it, i) : ''; if (b) { F.push({ name: c, data: new Uint8Array(await b.arrayBuffer()) }); n++; } L.push([it.th, it.e, it.lat, it.sens, c].map(q).join(',')); }
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"', L = [[...T.mod, 'File'].map(q).join(',')], F = [], C = {}, O = {}; let n = 0;
+  items.forEach((it, i) => { C[it.k] ??= cheminSon(it, i); }); // un seul fichier par son, même s'il est dans deux thèmes
+  const mis = new Set();
+  for (const it of items) {
+    const la = faits.has(it.k) && !muets.has(it.k), c = la ? C[it.k] : '';
+    if (la && !mis.has(it.k)) { mis.add(it.k); n++; F.push({ name: c, data: new Uint8Array(await (await lire('sons', it.k)).arrayBuffer()) }); const o = await lire('bruts', it.k); if (o) { O[it.k] = c.replace('sounds/', 'originals/').replace(/mp3$/, /ogg/.test(o.type) ? 'ogg' : /mp4/.test(o.type) ? 'm4a' : /mpeg/.test(o.type) ? 'mp3' : 'webm'); F.push({ name: O[it.k], data: new Uint8Array(await o.arrayBuffer()) }); } }
+    L.push([it.th, it.e, it.lat, it.sens, c].map(q).join(',')); }
   const { police: pol, ...reste } = P;
-  F.push({ name: 'sounds.csv', data: '\uFEFF' + L.join('\r\n') }, { name: 'project.json', data: JSON.stringify({ app: 'script-sound-studio', ...reste, fichierPolice: 'font/' + pol.nom, fichiers: Object.fromEntries(items.map((it, i) => [it.k, cheminSon(it, i)])) }) }, { name: 'font/' + pol.nom, data: new Uint8Array(pol.buf) });
+  F.push({ name: 'sounds.csv', data: '\uFEFF' + L.join('\r\n') }, { name: 'project.json', data: JSON.stringify({ app: 'script-sound-studio', ...reste, fichierPolice: 'font/' + pol.nom, fichiers: C, originaux: O, infos: Object.fromEntries([...mis].filter(k => infos.has(k)).map(k => [k, infos.get(k)])) }) }, { name: 'font/' + pol.nom, data: new Uint8Array(pol.buf) });
   telecharger(creerZip(F), (propre(P.nom) || 'script') + '-sounds.zip'); msg(T.pret(n), 'bon');
 }
 async function importerZip(f) {
@@ -558,26 +709,30 @@ async function importerZip(f) {
   try { z = lireZip(await f.arrayBuffer()); j = JSON.parse(new TextDecoder().decode(await z.get('project.json')())); if (j.app !== 'script-sound-studio' || !Array.isArray(j.items) || !j.items.length) throw 0; } catch (e) { return erreur(T.eZip); }
   if (P && !confirm(T.confZip)) return;
   try {
-    const buf = (await z.get(j.fichierPolice)()).slice().buffer; await poserPolice(buf); const sons = [];
-    for (const it of j.items) { const c = j.fichiers[it.k]; if (z.has(c)) sons.push([it.k, new Blob([await z.get(c)()], { type: 'audio/mpeg' })]); }
-    await vider('sons'); for (const [k, b] of sons) await ecrire('sons', k, b);
-    const s = v => String(v ?? ''); await ecrire('projet', 'p', { v: 1, nom: s(j.nom), sens: SENS.includes(j.sens) ? j.sens : 'ltr', idx: +j.idx || 0, muets: (j.muets || []).map(s), items: j.items.map(i => ({ k: s(i.k), e: s(i.e), lat: s(i.lat), sens: s(i.sens), th: s(i.th) })), police: { nom: j.fichierPolice.replace(/^font\//, ''), buf } });
+    const buf = (await z.get(j.fichierPolice)()).slice().buffer; await poserPolice(buf); const sons = [], s = v => String(v ?? ''), vus = new Set(), TYPES = { ogg: 'audio/ogg', m4a: 'audio/mp4', mp3: 'audio/mpeg', webm: 'audio/webm' };
+    for (const it of j.items) {
+      const k = s(it.k), c = j.fichiers[k], o = j.originaux?.[k], f = j.infos?.[k]; if (vus.has(k) || !z.has(c)) continue; vus.add(k);
+      const orig = f && z.has(o) ? new Blob([await z.get(o)()], { type: TYPES[s(o).split('.').pop()] || 'audio/webm' }) : null;
+      sons.push([k, new Blob([await z.get(c)()], { type: 'audio/mpeg' }), orig, orig ? { doute: (Array.isArray(f.doute) ? f.doute : []).filter(d => Object.hasOwn(TX.en.doutes, d)), vu: !!f.vu, brut: !!f.brut, ancien: !!f.ancien } : null]);
+    }
+    for (const x of SONS) await vider(x); for (const [k, b, o, f] of sons) { await ecrire('sons', k, b); if (o) { await ecrire('bruts', k, o); await ecrire('infos', k, f); } }
+    await ecrire('projet', 'p', { v: 1, nom: s(j.nom), sens: SENS.includes(j.sens) ? j.sens : 'ltr', idx: +j.idx || 0, muets: (j.muets || []).map(s), items: j.items.map(i => ({ k: s(i.k), e: s(i.e), lat: s(i.lat), sens: s(i.sens), th: s(i.th) })), police: { nom: j.fichierPolice.replace(/^font\//, ''), buf } });
   } catch (e) { return erreur(T.eZip); }
   await charger(); ouvrirStudio();
 }
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 async function exporterPage() {
-  if (!faits.size) return msg(T.rien, 'mauvais'); msg(T.prep); const D = [];
-  for (const it of items) if (faits.has(it.k) && !muets.has(it.k)) D.push([it.th, it.e, it.lat, it.sens, b64(new Uint8Array(await (await lire('sons', it.k)).arrayBuffer()))]);
+  if (!faits.size) return msg(T.rien, 'mauvais'); msg(T.prep); const D = [], S = [], rang = new Map();
+  for (const it of items) if (faits.has(it.k) && !muets.has(it.k)) { if (!rang.has(it.k)) { rang.set(it.k, S.length); S.push(b64(new Uint8Array(await (await lire('sons', it.k)).arrayBuffer()))); } D.push([it.th, it.e, it.lat, it.sens, rang.get(it.k)]); }
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   const page = `<!doctype html>
 <html lang="${langue}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.nom)}</title>
 <style>@font-face{font-family:P;src:url(data:font/ttf;base64,${b64(new Uint8Array(P.police.buf))})}
 *{box-sizing:border-box}body{margin:0;background:#E9ECF5;color:#191B3A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1000px;margin:0 auto;padding:22px 16px}h1{margin:0;font-size:30px}h2{font-size:19px;margin:26px 0 10px}p{margin:4px 0 14px;color:#5A5F80}input{font:inherit;width:100%;padding:12px;border:1px solid #CDD2E4;border-radius:12px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g button{font:inherit;color:inherit;border:2px solid transparent;border-radius:14px;background:#fff;padding:10px 8px;cursor:pointer;min-width:0;overflow:hidden}.g button:hover,.g button:focus-visible{border-color:#4B3BE0;outline:0}.g button.on{background:#4B3BE0;color:#fff}.e{display:block;font-family:P,system-ui;font-size:42px;line-height:1.5;overflow-wrap:anywhere}.e.l{font-size:27px;line-height:1.7}.rtl{direction:rtl;unicode-bidi:bidi-override}.nat{unicode-bidi:plaintext}.e.vlr,.e.vrl{writing-mode:vertical-lr;text-orientation:mixed;display:inline-block;white-space:nowrap;line-height:1.3;margin:4px auto}.e.vrl{writing-mode:vertical-rl}.e.deb{text-orientation:upright}b{display:block;overflow-wrap:anywhere}small{display:block;opacity:.75;overflow-wrap:anywhere}footer{font-size:13px;color:#5A5F80;padding:24px 0}[hidden]{display:none!important}</style></head>
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.g button{font:inherit;color:inherit;border:2px solid transparent;border-radius:14px;background:#fff;padding:10px 8px;cursor:pointer;min-width:0;overflow:hidden}.g button:hover,.g button:focus-visible{border-color:#4B3BE0;outline:0}.g button.on{background:#4B3BE0;color:#fff}.e{display:block;font-family:P,system-ui;font-size:42px;line-height:1.5;overflow-wrap:anywhere}.e.l{font-size:27px;line-height:1.7}.rtl{direction:rtl;unicode-bidi:bidi-override}.nat{unicode-bidi:plaintext}.e.vlr,.e.vrl{writing-mode:vertical-lr;text-orientation:sideways;display:inline-block;white-space:nowrap;line-height:1.3;margin:4px auto}.e.vrl{writing-mode:vertical-rl}.e.deb{text-orientation:upright}b{display:block;overflow-wrap:anywhere}small{display:block;opacity:.75;overflow-wrap:anywhere}footer{font-size:13px;color:#5A5F80;padding:24px 0}[hidden]{display:none!important}</style></head>
 <body><main><h1>${esc(P.nom)}</h1><p>${esc(T.touchez)}</p><input id="q" type="search" placeholder="${esc(T.chercher)}" aria-label="${esc(T.chercher)}"><div id="r"></div><footer>${esc(T.polInc)}</footer></main>
-<script>const D=${json},R=document.getElementById('r');let a=null,on=null,s={};D.forEach(([t,e,l,m,d])=>{if(!s[' '+t]){const c=document.createElement('section'),h=document.createElement('h2'),g=document.createElement('div');h.textContent=t;g.className='g';c.append(h,g);R.append(c);s[' '+t]=g}const b=document.createElement('button');for(const[k,x]of[['span',e],['b',l],['small',m]])if(x){const n=document.createElement(k);n.textContent=x;if(k==='span')n.className='e ${P.sens}'+([...x].length>4?' l':'');b.append(n)}b.q=(l+' '+m+' '+e).toLowerCase();b.onclick=()=>{if(a)a.pause();if(on)on.classList.remove('on');a=new Audio('data:audio/mpeg;base64,'+d);on=b;b.classList.add('on');a.onended=()=>b.classList.remove('on');a.play()};s[' '+t].append(b)});document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase().trim();for(const c of R.children){let n=0;for(const b of c.lastChild.children){b.hidden=!b.q.includes(q);if(!b.hidden)n++}c.hidden=!n}}<\/script></body></html>`;
-  telecharger(new Blob([page], { type: 'text/html' }), (propre(P.nom) || 'script') + '-sound-page.html'); msg(T.pret(D.length), 'bon');
+<script>const D=${json},S=${JSON.stringify(S)},R=document.getElementById('r');let a=null,on=null,s={};D.forEach(([t,e,l,m,d])=>{if(!s[' '+t]){const c=document.createElement('section'),h=document.createElement('h2'),g=document.createElement('div');h.textContent=t;g.className='g';c.append(h,g);R.append(c);s[' '+t]=g}const b=document.createElement('button');for(const[k,x]of[['span',e],['b',l],['small',m]])if(x){const n=document.createElement(k);n.textContent=x;if(k==='span')n.className='e ${P.sens}'+([...x].length>4?' l':'');b.append(n)}b.q=(l+' '+m+' '+e).toLowerCase();b.onclick=()=>{if(a)a.pause();if(on)on.classList.remove('on');a=new Audio('data:audio/mpeg;base64,'+S[d]);on=b;b.classList.add('on');a.onended=()=>b.classList.remove('on');a.play()};s[' '+t].append(b)});document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase().trim();for(const c of R.children){let n=0;for(const b of c.lastChild.children){b.hidden=!b.q.includes(q);if(!b.hidden)n++}c.hidden=!n}}<\/script></body></html>`;
+  telecharger(new Blob([page], { type: 'text/html' }), (propre(P.nom) || 'script') + '-sound-page.html'); msg(T.pret(S.length), 'bon');
 }
 
 // ===================== Langue, boutons, démarrage
@@ -586,7 +741,7 @@ function parler(l) {
   for (const n of document.querySelectorAll('[data-t]')) n.textContent = T[n.dataset.t];
   $('lfr').setAttribute('aria-pressed', l === 'fr'); $('len').setAttribute('aria-pressed', l === 'en');
   $('aideL').innerHTML = T.aideL.map(x => '<li>' + esc(x) + '</li>').join(''); if (!ctx) $('voyT').textContent = T.vOff;
-  majAccueil(); majReprise(); majInstall(); if (!$('studio').hidden) show();
+  majAccueil(); majReprise(); majInstall(); if (!$('studio').hidden) { show(); if (!$('pEco').hidden) refaireListe(); }
 }
 // Bouton d'installation (Android, ordinateur). Sur iPhone et iPad : explication à la place du bouton.
 let invite = null; const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPhone|iPad/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
@@ -607,17 +762,20 @@ $('oTit').onchange = e => { table.titres = e.target.checked; majAccueil(); }; $(
 for (const r of document.querySelectorAll('[name=deja],[name=deb]')) r.onchange = majAccueil;
 for (const r of document.getElementsByName('sens')) r.onchange = majAccueil;
 $('bCont').onclick = ouvrirStudio;
-$('bNouv').onclick = async () => { if (!confirm(T.confNouv)) return; await vider('sons'); await vider('projet'); P = null; items = []; faits.clear(); muets.clear(); police = table = null; location.reload(); };
-$('bAcc').onclick = () => { if (rec) return; majReprise(); vue(false); };
+$('bNouv').onclick = async () => { if (!confirm(T.confNouv)) return; for (const s of [...SONS, 'projet']) await vider(s); P = null; items = []; faits.clear(); muets.clear(); police = table = null; location.reload(); };
+$('bAcc').onclick = () => { if (rec || occupe) return; silence(); retour = null; majReprise(); vue(false); };
 $('rec').onclick = basculer; $('voy').onclick = () => micro().catch(erreurMicro);
-$('prev').onclick = () => go(idx - 1); $('next').onclick = () => go(idx + 1); $('todo').onclick = prochain; $('selT').onchange = e => go(items.findIndex(i => i.th === e.target.value));
+const libre = () => { retour = null; $('revenir').hidden = true; };
+$('oEnr').onclick = () => { retour = null; page('enr'); msg(''); }; $('oEco').onclick = $('revenir').onclick = () => page('eco'); $('nettoyer').onclick = nettoyerAnciens;
+$('verif').onclick = () => { silence(); seulement = !seulement; remplir(); }; $('aller').onchange = e => { silence(); $(e.target.value).scrollIntoView(); };
+$('prev').onclick = () => { libre(); go(idx - 1); }; $('next').onclick = () => { libre(); go(idx + 1); }; $('todo').onclick = () => { libre(); prochain(); }; $('selT').onchange = e => { libre(); go(items.findIndex(i => i.th === e.target.value)); };
 $('play').onclick = () => jouer(items[idx].k);
-$('del').onclick = async () => { const it = items[idx]; await oter('sons', it.k); faits.delete(it.k); show(); msg(T.efface(nomDe(it))); };
+$('del').onclick = async () => { const it = items[idx]; await oterSon(it.k); faits.delete(it.k); show(); msg(T.efface(nomDe(it))); };
 $('muet').onclick = () => { if (rec) return; const k = items[idx].k; if (muets.delete(k)) { show(); sauver(); } else { muets.add(k); sauver(); $('auto').checked ? prochain() : show(); } };
 $('xZip').onclick = exporterZip; $('xPage').onclick = exporterPage;
 document.addEventListener('click', e => { const b = e.target.closest('#studio button'); if (b && e.detail) b.blur(); });
 document.addEventListener('keydown', e => {
-  if ($('studio').hidden || /SELECT|INPUT|BUTTON|SUMMARY|A/.test(e.target.tagName) && e.target.tagName !== 'BODY') return;
+  if ($('studio').hidden || $('pEnr').hidden || /SELECT|INPUT|BUTTON|SUMMARY|A/.test(e.target.tagName) && e.target.tagName !== 'BODY') return;
   if (e.code === 'Space') { e.preventDefault(); basculer(); } else if (e.key === 'ArrowRight') go(idx + 1); else if (e.key === 'ArrowLeft') go(idx - 1);
   else if (e.key === 'Enter' && faits.has(items[idx].k)) { e.preventDefault(); jouer(items[idx].k); }
 });

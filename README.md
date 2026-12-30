@@ -14,10 +14,11 @@ Made for people who create or teach a writing system, encoded in Unicode or not.
 ## How it works
 
 1. **Home page**: import the two files, say what each column is for (script, Latin, meaning, theme), and which way your script is read: left to right, right to left, or top to bottom. If your table already shows it the right way round, nothing is flipped: you see your table and the tool side by side.
-2. **Recording page**: record each sound. A light tells you when the room is quiet enough; it adjusts to your voice and your microphone from the first sound. You hear your voice right away, silences cut and volume evened out. Signs that are not pronounced on their own can be set aside.
-3. **Get your work**:
+2. **Recording page**: record each sound. A light tells you when the room is quiet enough; it adjusts to your voice and your microphone from the first sound. You hear your voice right away: silences are cut, background hiss is reduced and every sound gets the same volume. Signs that are not pronounced on their own can be set aside.
+3. **Listening page**: all your sounds, by theme, one by one or in a row. Doubtful sounds are flagged (voice too loud, two sounds heard, small noise, sound cut off). **Redo** opens recording on the right word, and **Back to the original** undoes the cleaning. Your original recording is always kept.
+4. **Get your work**:
    - **Sound page**: a single HTML file. Touch a letter or a word, hear the voice. It works offline and can be put on any website.
-   - **Sounds and backup (.zip)**: every sound as MP3, the list `sounds.csv` that links each sound to its letter or word, and the backup needed to continue later or on another device.
+   - **Sounds and backup (.zip)**: every sound as MP3, your original recordings, the list `sounds.csv` that links each sound to its letter or word, and the backup needed to continue later or on another device.
 
 ## Privacy
 
@@ -61,10 +62,11 @@ Pour les personnes qui créent ou enseignent une écriture, encodée dans Unicod
 ## Comment ça marche
 
 1. **Page d'accueil** : importez les deux fichiers, dites à quoi sert chaque colonne (écriture, latin, sens, thème), et dans quel sens votre écriture se lit : de gauche à droite, de droite à gauche ou de haut en bas. Si votre tableau l'affiche déjà dans le bon sens, rien n'est retourné : vous voyez votre tableau et l'outil côte à côte.
-2. **Page d'enregistrement** : enregistrez chaque son. Un voyant vous dit quand l'endroit est assez calme ; il se règle sur votre voix et votre micro dès le premier son. Vous réentendez aussitôt votre voix, silences coupés et volume égalisé. Les signes qui ne se prononcent pas seuls peuvent être mis de côté.
-3. **Récupérez votre travail** :
+2. **Page d'enregistrement** : enregistrez chaque son. Un voyant vous dit quand l'endroit est assez calme ; il se règle sur votre voix et votre micro dès le premier son. Vous réentendez aussitôt votre voix : les silences sont coupés, le souffle est réduit et tous les sons ont le même volume. Les signes qui ne se prononcent pas seuls peuvent être mis de côté.
+3. **Page d'écoute** : tous vos sons, par thème, un par un ou à la suite. Les sons douteux sont signalés (voix trop forte, deux sons entendus, petit bruit, son coupé). **Refaire** ouvre l'enregistrement sur le bon mot, et **Revenir à l'original** annule le nettoyage. Votre enregistrement d'origine est toujours gardé.
+4. **Récupérez votre travail** :
    - **Page sonore** : un seul fichier HTML. On touche une lettre ou un mot, on entend la voix. Elle marche hors ligne et se met sur n'importe quel site.
-   - **Sons et sauvegarde (.zip)** : tous les sons en MP3, la liste `sounds.csv` qui relie chaque son à sa lettre ou à son mot, et la sauvegarde pour continuer plus tard ou sur un autre appareil.
+   - **Sons et sauvegarde (.zip)** : tous les sons en MP3, vos enregistrements d'origine, la liste `sounds.csv` qui relie chaque son à sa lettre ou à son mot, et la sauvegarde pour continuer plus tard ou sur un autre appareil.
 
 ## Confidentialité
 
